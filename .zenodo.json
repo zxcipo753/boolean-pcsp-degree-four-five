@@ -1,0 +1,117 @@
+{
+  "title": "Boolean promise CSPs in degrees four and five: tensor lifting and layered hardness",
+  "resource_type": {
+    "id": "publication-preprint"
+  },
+  "publication_date": "2026-12-09",
+  "version": "1.0.0",
+  "publisher": "Zenodo",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": []
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0008-3096-1669"
+          }
+        ]
+      },
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": [],
+      "role": {
+        "id": "contactperson"
+      }
+    }
+  ],
+  "description": "For finite Boolean promise templates of algebraic degree at most four, all two-block widths characterize decision by the combined basic linear and affine integer relaxations, and one missing width implies NP-hardness. The same dichotomy holds for bounded abelian 2-group weights together with boundedly many classical cubic readings. In degree five, missing width two or three implies NP-hardness by an avoiding-minor descent and cyclic averaging of mod-four quadratic tables. A quartic of bounded essential partition rank has an exact decomposition into a cubic, a divided square, and boundedly many products. Explicit quintics distinguish one-arrow choice from layered choice. An anchored matching obstructs simultaneous complement-respecting symmetry of the readings at larger widths.",
+  "subjects": [
+    {
+      "subject": "Boolean promise CSPs"
+    },
+    {
+      "subject": "Polymorphisms"
+    },
+    {
+      "subject": "Algebraic degree"
+    },
+    {
+      "subject": "Partition rank"
+    },
+    {
+      "subject": "Layered hardness"
+    },
+    {
+      "subject": "68Q17"
+    },
+    {
+      "subject": "15A69"
+    }
+  ],
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    },
+    {
+      "id": "mit"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/boolean-pcsp-sdp-cubic/releases/tag/v1.0.0",
+      "scheme": "url",
+      "relation_type": {
+        "id": "cites"
+      },
+      "resource_type": {
+        "id": "publication-preprint"
+      }
+    },
+    {
+      "identifier": "10.5281/zenodo.24966614",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "cites"
+      },
+      "resource_type": {
+        "id": "publication-preprint"
+      }
+    }
+  ]
+}

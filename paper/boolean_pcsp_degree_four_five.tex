@@ -1,0 +1,753 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[textwidth=6.42in,textheight=8.72in,top=1.02in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{tikz,fancyhdr,needspace,float}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{ink}{RGB}{36,75,82}
+\definecolor{wash}{RGB}{238,244,243}
+\definecolor{ochre}{RGB}{116,74,36}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Boolean promise CSPs in degrees four and five: tensor lifting and layered hardness},
+ pdfauthor={Qian Peng and Peiwei Wu},
+ pdfkeywords={Boolean promise CSPs, polymorphisms, algebraic degree, partition rank, layered hardness, 68Q17, 15A69},pdfsubject={Algebraic degree, minors and the complexity of Boolean promise constraint satisfaction}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PCSP}{\operatorname{PCSP}}
+\newcommand{\Pol}{\operatorname{Pol}}
+\newcommand{\BA}{\mathrm{BLP}+\mathrm{AIP}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\epr}{\operatorname{epr}}
+\newcommand{\ar}{\operatorname{ar}}
+\newcommand{\sr}{\operatorname{sr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\secname}[1]{Section~\ref{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\setlength{\emergencystretch}{1.25em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Q. Peng and P. Wu}
+\fancyhead[R]{\small Boolean promise CSPs in degrees four and five}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\title{Boolean promise CSPs in degrees four and five\\[3pt]
+\large Tensor lifting and layered hardness}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}\\[-1pt]
+{\small\href{https://orcid.org/0009-0009-2486-2485}{ORCID 0009-0009-2486-2485}}
+\and Peiwei Wu\\[-1pt]{\small\href{https://orcid.org/0009-0008-3096-1669}{ORCID 0009-0008-3096-1669}}}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a decision dichotomy for finite Boolean promise templates whose polymorphisms have algebraic degree at most four. The combined linear and affine integer relaxation decides the problem exactly when all two-block widths occur. One missing width gives NP-hardness through bounded coordinate lists on ordinary minor chains. The same dichotomy holds for boundedly many classical cubic readings, even together with weights in a bounded abelian \(2\)-group. In degree five we prove hardness at missing width two or three. The proof identifies the divided square in a Boolean quartic of bounded essential partition rank and symmetrizes its mod-four carry on three inputs. Two explicit quintics distinguish overlap on one arrow from overlap on a bounded chain. At every larger width, a matching coupled to a complement-respecting anchor obstructs simultaneous symmetry of the readings. The general degree-five dichotomy remains open.
+\end{abstract}
+\begin{center}\small
+\emph{2020 Mathematics Subject Classification.} 68Q17, 15A69.
+\end{center}
+
+\section{Introduction}
+
+A finite Boolean promise template specifies a strict and a weak version of each constraint. On the promise that all strict constraints can be met or that even the weak constraints cannot be met, the decision problem asks which case holds. An \(n\)-ary polymorphism combines \(n\) strict solutions coordinatewise into a weak solution. Its inputs may be permuted, identified or supplemented by unused variables. These substitutions are called minors. They preserve the polymorphism property and give an algebraic way to study decision hardness.
+
+One test has both an algorithmic interpretation and a simple description in terms of minors. A template has \emph{width \(k\)} if it admits an operation on \(2k+1\) inputs invariant under permutations within two blocks of sizes \(k,k+1\). Brakensiek, Guruswami, Wrochna and Živný proved that the combined basic linear programming and affine integer relaxation, denoted \(\BA\), decides a template precisely when every width occurs \cite[Theorem~5.1]{bgwz}. The converse complexity question asks whether one missing width already forces NP-hardness. The unate case follows from directional certificates \cite[Theorem~2.6]{bgkr}. Classification by relation arity gives different results, including the quaternary census of \cite{census}. Here the parameter is the degree of the unique squarefree polynomial over \(\F\) of each polymorphism, uniformly in its arity.
+
+The cubic decision dichotomy and a reduction in degree were proved in \cite[Theorems~1.2 and~5.1]{cubic}. At a missing width, a degree-four operation is a Boolean function of boundedly many cubics. A cubic derivative, however, can equal an already specified quadratic. Once a first block has been chosen, the remaining coordinates may be unable to realize even a consistent-looking parity extension. We therefore vary a whole coordinate substitution at once. The ranks of the cubic polars control which changes can be made while retaining every lower reading at every target input.
+
+\begin{theorem}[Coordinate lists from cubic factors]\label{th:cubic}
+Fix \(m\) and \(k\ge2\). In any minor-closed family of Boolean operations missing width \(k\), suppose every operation is a Boolean function of at most \(m\) classical polynomials of degree at most three. There are bounded coordinate lists and a bounded chain length such that every ordinary chain of that length contains an adjacent arrow on which the lists overlap. The bounds depend only on \(m,k\).
+\end{theorem}
+
+More precisely, the lists in Theorem~\ref{th:cubic} overlap on each arrow that preserves a certain bounded minimum profile. The distinction matters. A quartic can lose all marked coordinates on a single arrow to a projection (Proposition~\ref{prop:quartic-arrow}). The decision argument requires an overlap somewhere along the chain.
+
+Table~\ref{tab:boundary} gives the conclusions by degree and width. A new difficulty appears in degree five. A quartic factor can have an arbitrarily small correlation with every classical cubic while its fourth polar agrees off the repeated-index diagonals with a tensor of rank one. We characterize these bounded-essential-rank factors in Theorem~\ref{th:quartic}. Their exceptional term \(e_4(Ax)\), where \(e_j\) is the \(j\)-th elementary symmetric polynomial, reads the third binary digit of an integer weight. Expansion modulo eight introduces a quadratic with values in \(\Z/4\). Its behavior when some inputs have already been identified leads to a second hardness theorem.
+
+\begin{theorem}[Mixed factors and small missing widths]\label{th:mixed}
+Fix \(k\ge2\) and a minor-closed family of Boolean operations missing width \(k\). Bounded lists overlap on an adjacent arrow of every sufficiently long ordinary chain under either hypothesis below.
+\begin{enumerate}
+\item Each operation reads a weighted sum of its input bits in an abelian \(2\)-group of uniformly bounded order, together with uniformly boundedly many classical polynomials of degree at most three, through an arbitrary decoder.
+\item All operations have degree at most five and \(k\in\{2,3\}\).
+\end{enumerate}
+\end{theorem}
+
+Missing width two, and missing width three under folding, already give hardness without a degree bound by \cite[Corollary~3.2]{cubic}. The new small-width case includes non-folded degree-five operations at width three. The pure group case at arbitrary width was proved in \cite[Theorem~7.3]{cubic}.
+
+\begin{corollary}[Decision dichotomy]\label{cor:decision}
+Let \(\Gamma\) be a finite Boolean promise template. Suppose all its polymorphisms have degree at most four, or all admit the uniform factor presentations of Theorem~\ref{th:cubic} or Theorem~\ref{th:mixed}(1). If every width occurs, \(\BA\) decides \(\PCSP(\Gamma)\). If any width is missing, \(\PCSP(\Gamma)\) is NP-hard. For degree at most five, \(\BA\) decides the all-widths case and missing width two or three gives NP-hardness. No pinning or folding assumption is needed.
+\end{corollary}
+
+\begin{table}[H]
+\centering\small
+\caption{Conclusions at a missing width. Widths for individual families refer to their minor closures. A chain-length bound counts arrows.}\label{tab:boundary}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}L{.34\linewidth}L{.15\linewidth}L{.44\linewidth}@{}}
+\toprule
+Operations & Missing width & Coordinate selection or boundary\\
+\midrule
+Degree \(\le4\), or bounded cubic factors & Any \(k\ge2\) & Ordinary layered choice. A quartic can defeat one-arrow choice.\\
+Bounded \(2\)-group weights with cubic factors & Any \(k\ge2\) & Avoiding the exceptional weights strictly decreases the ordinary subgroup.\\
+Degree \(\le5\) & \(2\) or \(3\) & Ternary cyclic averaging and ordinary layered choice.\\
+\(z+e_3+e_5\), \(N\equiv4\bmod8\) & First \(3\) & Ordinary one-arrow choice, list size \(\le18\).\\
+\(z+e_2+e_5\), \(N\equiv7\bmod8\), \(N\ge23\) & First \(5\) & Four ordinary arrows suffice. One injective arrow can miss.\\
+General degree \(5\) & \(k\ge4\) & Joint symmetry of carry tables can fail. Scalar hardness remains open in general.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Minors, choice and complementary witnesses}\label{sec:minor}
+
+Write \(X=\F^n\) and \(o=\one_n\), using the dimension of the argument when a map changes arity. For a map \(\pi:[n]\to[p]\), put \(J_\pi y=(y_{\pi(i)})_{i=1}^n\) and \(f^\pi=f\circ J_\pi\). Empty fibers are permitted and \(J_\pi\one_p=o\). A \emph{minion} is an arity-indexed family closed under all such maps. Write \(\Pol(\Gamma)\) for the minion of homomorphisms \(\mathbf A^n\to\mathbf B\) for the template \(\Gamma=(\mathbf A,\mathbf B)\). Its decision problem distinguishes \(\mathbf I\to\mathbf A\) from \(\mathbf I\nrightarrow\mathbf B\). Width one always occurs, by a unary homomorphism on the singleton block.
+
+Fix a missing \(k\) throughout a hard-side argument. Every operation then lacks a width-\(k\) minor. The odd member \(r\) of \(\{k,k+1\}\) is at least three. A symmetric minor on \(r\) inputs would supply the missing width by ignoring the other block. In particular the \(r\)-ary parity is excluded. A constant unary diagonal would supply all widths. Every diagonal is therefore the identity or its negation, and the transformation
+\[
+                  f\longmapsto \widehat f=f+f(0)
+\]
+commutes with minors and preserves their symmetries. It gives a pinned operation, meaning \(\widehat f(0)=0,\widehat f(o)=1\). Lists for the normalized image pull back to the original minion, even when \(\widehat f\) itself is not a polymorphism. Folding would require \(f(o+x)=1+f(x)\) for every \(x\).
+
+A coordinate list is a subset \(I(f)\subseteq[n]\) assigned to each \(n\)-ary operation, with a common bound on its size. An arrow \(f\xrightarrow{\pi}g\) has \emph{overlap} when \(\pi(I(f))\cap I(g)\ne\varnothing\). Ordinary one-arrow choice asks this on every arrow. The ordinary layered condition permits a bounded chain length and compares two positions by their composed map. In the language of Barto and Kozik this gives a bounded-list homomorphism to projections \cite[Theorem~12 and the discussion following it]{barto}. Our positive results give adjacent overlap on each sufficiently long chain. In the injective condition of Banakh and Kozik each successive map is required to be injective on the current list together with all earlier list images at that position. The one-arrow injective condition just tests injectivity on the source list.
+
+\begin{proof}[Proof of Corollary~\ref{cor:decision}, given the list theorems]
+For a normalized operation of degree at most \(d\), absence of the odd parity minor implies exact dependence on at most \(M(d,r)\) classical polynomials of degree \(\le d-1\), by \cite[Theorem~5.1]{cubic}. The bound depends only on \(d,r\). Apply Theorem~\ref{th:cubic} at \(d=4\), or Theorem~\ref{th:mixed}(2) at \(d=5\) and \(r=3\). A given bounded factorization survives normalization by changing its decoder. If the lists have bound \(b\) and chain length \(\ell\), take \(M\ge\max(b,\ell+1)\) in Banakh--Kozik \cite[Theorem~3.1]{bk}. An ordinary overlap in the first \(\ell\) arrows also suffices on each of their injective chains. Their theorem yields decision NP-hardness. The all-widths assertion is the decision equivalence of \cite[Theorem~5.1]{bgwz}.
+\end{proof}
+
+\begin{proposition}\label{prop:quartic-arrow}
+There is a finite missing-width-four Boolean template of degree at most four whose polymorphisms fail ordinary one-arrow choice.
+\end{proposition}
+\begin{proof}
+Use the fixed finite template of \cite[Theorem~9.1 and Section~9.1]{cubic}. It contains quartics on one gate and two populations of size \(N\in8\mathbb N\). With population weights \(u,v\bmod4\), put \(x=b_0(u),y=b_0(v),q=b_1(u),h=b_1(v)\), where \(b_j\) is bit \(j\) starting at zero. The quartic is \(x+xy+qh+z(1+q+xq)\). In the first population every singleton \(\{i\}\) satisfies
+\(f(\one_{\{i\}})=1\) and \(f(o+\one_{\{i\}})=0\).
+Indeed the two population weights and the gate are \((1,0,0)\) on the singleton and \((3,0,1)\) modulo \((4,4,2)\) on its complement. The quartic takes opposite values there. Choose \(N\) larger than the list bound and one such \(i\) outside the source list. Fix a target projection \(g(y)=y_1\) of arity greater than the list bound plus one. Send \(i\) to slot 1 and all other inputs to a dummy outside \(I(g)\). The pins and the two singleton readings give \(f^\pi=y_1\) on all four settings of the live and dummy bits. Every marked source coordinate goes to the unmarked dummy.
+\end{proof}
+
+\section{Lifting a whole minor table}\label{sec:lift}
+
+For a classical Boolean polynomial define the translation \(\tau_o f(x)=f(o+x)\), the raw difference \(\Delta_h f(x)=f(x+h)+f(x)\), and the top polar \(T_f=d_s f\) in degree \(\le s\) by
+\[
+ T_f(h_1,\ldots,h_s)=\Delta_{h_1}\cdots\Delta_{h_s}f(0).
+\]
+It is multilinear, symmetric and alternating for \(s\ge2\). We normalize polynomial readings to vanish at zero and write \(\partial f=\tau_o f+f+f(o)\). Thus for a quadratic \(q\), \(\partial q=B_q(o,-)\) where \(B_q=d_2q\). All derivatives along \(o\) commute with coordinate substitutions.
+
+For an order-\(s\) tensor \(T\), a partition-rank-one term is the product of two multilinear forms on the two parts of a nontrivial bipartition of its modes. The minimum number of terms is \(\pr(T)\). In order three it equals slice rank, written \(\sr(T)\). Essential partition rank \(\epr(T)\) minimizes partition rank over all arrays agreeing with \(T\) at pairwise distinct coordinate indices. The completion can be nonsymmetric. The choice of coordinate basis matters because it records which supports a minor can assign independently.
+
+We use Karam's Definitions~1.2 and~1.5 for these ranks \cite{karam}. Lemma~1.6 there bounds the maximum rank on a product of disjoint index sets by essential rank. Theorem~1.7 gives a converse up to a function and Theorem~1.4 finds a bounded-size subtensor of any specified rank given sufficiently large ordinary rank. For a multilinear form over \(\F\) set \(\ar(T)=-\log_2\E(-1)^T\), with independent uniform arguments. Milićević's Theorem~3 \cite{mili} gives \(\pr(T)\le C_s(\ar(T)^{D_s}+1)\) over any finite field, with the field size used as logarithm base. In particular, given \(A\), high essential rank supplies \(s\) pairwise disjoint coordinate sets, of bounded size each, on whose spans \(\ar(T)>A\). First request ordinary rank above the polynomial bound, then apply Karam~1.7 with the threshold for~1.4, and shrink inside the disjoint sets. Deleting \(c\) coordinates costs at most \(sc\) in essential rank. Extend a completion on the remaining coordinates, then group the missing entries by the first deleted index and its mode.
+
+\begin{lemma}[Alternating cubic polars]\label{lem:21}
+For a symmetric alternating trilinear form over \(\F\), \(\sr(T)\le21\epr(T)\).
+\end{lemma}
+\begin{proof}
+Let \(a=\epr(T)\). Add the three cyclic rotations of a minimizing completion to obtain \(S\) of slice rank at most \(3a\). It agrees with \(T\) on distinct triples. Cyclic symmetry accounts for all permutations of a triple with a repetition, so \(S\) is symmetric everywhere. The common annihilator \(K\) of its slice covectors has codimension at most \(3a\) and \(S|_{K^3}=0\). Set \(E=T+S\) and \(M_{ij}=E(e_i,e_i,e_j)\). In \(E(x,x,z)\) the cross terms cancel, giving \(x^{\mathsf T}Mz\). This vanishes for \(x,z\in K\), so \(\rk M\le6a\). For coordinatewise multiplication \(\odot\),
+\[
+ E(x,y,z)=(x\odot y)^{\mathsf T}Mz+
+           (y\odot z)^{\mathsf T}Mx+(z\odot x)^{\mathsf T}My .
+\]
+The identity follows on basis triples, including all-equal triples where the entry occurs three times. Each summand costs at most \(\rk M\) slices. Adding the cost of \(S\) gives \(21a\).
+\end{proof}
+
+\begin{theorem}[Simultaneous lifting in every order]\label{th:lift}
+Fix \(s\ge2\), a target arity \(p\), \(a\) classical lower readings \(F_i\) of degree \(<s\), and \(t\) normalized readings \(V_h\) of degree at most \(s\). There exists \(R=R(s,p,a,t)\) with the following property. Require, in the source coordinate basis,
+\[
+       \epr\!\left(\sum_h\lambda_h d_sV_h\right)\ge R
+       \qquad\text{for every }\lambda\in\F^t\setminus\{0\}.
+\]
+Given a substitution \(\pi_0\) and target polynomials \(E_h\) of degree at most \(s\) with \(E_h(0)=0\) and \(\tau_{\one_p}E_h=E_h\), there is a coordinate substitution \(\pi\) such that
+\[
+             F_i^\pi=F_i^{\pi_0},\qquad V_h^\pi=V_h^{\pi_0}+E_h
+                    \quad\text{for all }i,h.
+\]
+\end{theorem}
+
+The quantifier in this and all subsequent joint tests is on the coefficient vector. A nonzero vector giving the zero tensor fails every positive threshold. For example, two identical cubics could never acquire different changes of table.
+
+\begin{proof}
+Fix a default target slot \(b\). Let \(D=2^p(\sum_i\deg F_i+st)\), counting a constant with cost zero. Switch each input independently between \(b\) and its \(\pi_0\)-slot. The indicator of agreement with the original table on all rows and all readings has Boolean degree at most \(D\) and is one with all switches on. By squarefree coefficient inversion a nonzero polynomial of degree at most \(D\) is one at a point of weight at most \(D\). Start from such a realization, reserving its exceptional coordinates.
+
+A character of the table is a sign indexed by a binary linear combination of all its entries. Only characters detecting the desired change affect the difference of point probabilities. In the linear coordinates \(y_b\) and \(d_i=y_i+y_b\) for \(i\ne b\), every \(E_h\) is independent of \(y_b\) and has zero constant. Its monomials are products of \(s\) of the \(d_i\), with repetitions allowed. If \(\chi_{hy}\) are the coefficients of a detecting character at the upper readings, some \(i_1,\ldots,i_s\) give
+\[
+             \lambda_h=\sum_{y\in\F^p}\chi_{hy}
+                           \prod_{\nu=1}^s d_{i_\nu}(y),
+             \qquad \lambda\ne0 .
+\]
+Give this character its own \(s\) disjoint source sets with analytic rank \(>2^s(D+2)\) for \(\sum_h\lambda_h d_sV_h\). They avoid all earlier reservations. The number of characters is at most \(2^{2^p(a+t)}\), each reservation has bounded size, and the deletion estimate gives a uniform initial threshold. Different factors of a monomial may use the same target slot.
+
+On the \(\nu\)-th set use fresh independent fair switches from \(b\) to \(i_\nu\). Condition on all switches outside the character's sets. Taking one difference in each of its \(s\) groups kills the lower terms and leaves exactly the restricted multilinear form in independent switch directions. Each direction in row \(y\) is scaled by \(d_{i_\nu}(y)\), accounting for the displayed coefficient. Repeated Cauchy--Schwarz bounds the \(2^s\)-th power of the conditional absolute bias by the phase mean of this form. The unconditional absolute bias is \(<2^{-D-2}\).
+
+With all private switches off the original table occurs. Its agreement indicator still has degree at most \(D\). Fixing all variables outside a highest monomial leaves a nonzero polynomial, so its density is at least \(2^{-D}\). Fourier inversion on the table group cancels characters orthogonal to the change. With its normalization, the absolute difference between the two point probabilities is at most twice the largest detecting bias. The desired probability is positive. A single setting of all switches therefore realizes every required entry.
+\end{proof}
+\section{Cubic factors and the degree-four dichotomy}\label{sec:cubics}
+
+A cubic reading explains why complement data enter the proof. Let \(u_i,v_i,p_i,q_i,h_i\) each be the sum of a separate pair of input bits, so that all these independent readings vanish at \(o\). With fresh coordinates \(s,b\), put
+\[
+      U=\sum_{i=1}^N u_i v_i,\qquad V=\sum_{i=1}^N p_i q_i h_i,
+      \qquad Q=s+U,\qquad C=bU+V .
+\]
+Then \(\Delta_o C=U=Q+s\). A common block-symmetric minor of \(Q,C\) would make the projection \(s^\pi\) symmetric on blocks of size at least two. Yet \(Q\) alone has any fixed odd parity minor for \(N\ge r-1\). Assign \(s\) to slot \(r\), make both differences in product \(i<r\) equal to \(y_i+y_r\), and kill the other products. The dependence persists at high cubic rank. The phase mean of the third polar on each fresh triple of \(V\) is \(11/32\), obtained from the determinant of a uniform binary \(3\times3\) matrix. Three differences bound the correlation of \(C\) with every quadratic by \((11/32)^{N/8}\). This example identifies the singleton that has to be retained when a quadratic and a cubic are used by one decoder.
+
+The derivative can obstruct the scalar extension itself once an initial block is fixed. With two fresh positions \(d,d'\), take \(L=s+d+d'\), \(P=Q+LC\) and fix the singleton block \(w=e_s\). On the old subspace \(\langle o,w\rangle\) one has \(P=L=Q=s\). For \(x\) disjoint from \(w\), matching the complementary lower readings on all old translates is possible with \(d(x)+d'(x)=U(x)=1\). Scalar parity at a translate with \(L=0\) forces \(U(x)=1\). At a translate with \(L=1\), the shift by \(o+w\) preserves the prescribed parity, \(Q\) and \(L\), but changes \(C\) by \(U(x)\). It forces \(U(x)=0\). The whole-table lift is free to choose the initial block again.
+
+\subsection{Closed presentations and a short odd covector}
+
+Use a subspace \(W\subset X^*\) of linear readings, quadratics \(Q_1,\ldots,Q_j\), and cubics \(C_1,\ldots,C_t\), all normalized at zero. A decoder on a basis of \(W\) and these slots gives \(P\) pointwise. We require
+\begin{equation}\label{eq:closed}
+        \partial Q_i\in W,\qquad
+        \partial C_h=\sum_i a_{hi}Q_i+D_h(W),\qquad \deg D_h\le2 .
+\end{equation}
+Adjoin the normalized cubic derivatives as quadratic slots, then the polar covectors of all quadratics. This produces \eqref{eq:closed} with bounded counts from a bounded cubic factorization and commutes with minors. In the quadratic-only convention with explicit decoder linears \(L\), take \(W=\langle L,\partial Q_i\rangle\).
+
+Two eliminations will be used repeatedly. A quadratic of polar rank \(a\) factors through at most \(a+1\) linears. Its differences on the radical are constants forming a linear functional. The kernel of that functional in the radical consists of periods, and a linear section of the quotient preserves degree. If \(\sr(d_3C)\le a\), let \(K\) annihilate the at most \(a\) one-variable factors in a slice decomposition. The cubic part vanishes on \(K\). In adapted coordinates, assign every cubic monomial to one of its coordinate factors vanishing on \(K\). This gives
+\begin{equation}\label{eq:cubeliminate}
+                 C=q_0+\sum_{i=1}^a \ell_i q_i,\qquad \deg q_i\le2 .
+\end{equation}
+Restriction to a subspace of codimension \(c\) loses at most \(2c\) in polar matrix rank or \(3c\) in slice rank, by extension in an adapted basis.
+
+\begin{lemma}[Short odd covector]\label{lem:odd}
+Fix bounds on \(w=\dim W,j,t\) and an odd \(r\ge3\). There are \(B,R_2,R_3\) depending only on these data with the following property. Suppose that on \(W^\perp\),
+\[
+ \rk\Big(\sum_i\lambda_i B_{Q_i}\Big)\ge R_2\quad(0\ne\lambda\in\F^j),
+ \qquad
+ \sr\Big(\sum_h\mu_h d_3C_h\Big)\ge R_3\quad(0\ne\mu\in\F^t).
+\]
+If \(P\) in \eqref{eq:closed} has no symmetric \(r\)-ary minor, then some \(\alpha\in W\) has \(\alpha(o)=1\) and \(|\supp\alpha|\le B\).
+\end{lemma}
+\begin{proof}
+Choose \(e\in\{1,3\}\) with \(er\equiv1\bmod4\). Let \(T\) be a \(2^j\)-color graph Ramsey number for a clique of size \(e(r-1)\). Use \(B=(T-1)(w+2j)\) and \(R_2=2B+2j+2\), taking maxima over the caps if necessary. By Lemma~\ref{lem:21}, \(R_3\) can be chosen so Theorem~\ref{th:lift} applies to the cubics on the original cube, with lower readings a basis of \(W\) and all \(Q_i\).
+
+Suppose no short odd covector exists. For an already used set \(S\) with \(|S|\le B\), the system \(x|_S=0,\ W(x)=W(o)\) is consistent, since an inconsistency would exhibit an odd linear combination of the rows of \(W\) supported on \(S\). Its direction space has codimension at most \(|S|\) inside \(W^\perp\). On that translate, each quadratic combination indexed by \(\lambda\ne0\) has polar rank at least \(R_2-2|S|\). A binary quadratic of polar rank \(a\) has absolute bias at most \(2^{-a/2}\), by differencing once and averaging over the radical. Fourier inversion therefore gives a point with \(Q(x)=Q(o)\). On the coordinates outside \(S\) the full agreement indicator has degree at most \(w+2j\). We may choose this point of weight at most \(w+2j\).
+
+Write \(u=(W(o),Q(o))\). If \(u=0\) the all-to-one-slot substitution makes the lower table identically zero. Otherwise choose \(T\) nonempty disjoint supports by the preceding construction. Color pairs by their joint quadratic polar vector and extract the clique. On a sum of \(i\) of its vectors the lower reading is
+\[
+               p_i=iu+\binom{i}{2}b',
+\]
+where \(b'\) has zero linear part and the common pair color as its quadratic part. Every \(\partial Q_i\) reads zero on each chosen vector, since it has its value at \(o\). Thus the complementary sum has reading \(u+p_i\). The formula extends to all integers, with \(p_{i+4}=p_i\) and \(u+p_{1-i}=p_i\). Form the first \(r-1\) buckets from \(e\) clique supports each and put all remaining coordinates in the last. At weight \(i\) both possibilities for the last bit give \(p_{ei}=u+p_{e(r-i)}\). This yields a symmetric simultaneous lower table in either case.
+
+For each cubic the raw complement difference \(g_h=(\Delta_o C_h)^\pi\) of the present table is symmetric by \eqref{eq:closed} and invariant under complement. Let \(p(y)=\sum_{j=1}^r y_j\bmod2\). The table \(p\,g_h\) is symmetric, normalized, has degree at most three and has raw complement difference \(g_h\). The difference from the present cubic table satisfies Theorem~\ref{th:lift}. Apply that theorem simultaneously, retaining the lower table. The decoder has acquired a symmetric \(r\)-ary minor, a contradiction.
+\end{proof}
+
+\subsection{Transport between presentations of the same operation}
+
+A short covector in a particular presentation is insufficient for comparing an operation and its minor. The target may also have presentations with quite different linear readings. We compare two decoders on a common surjective tuple. Surjectivity matters even on a fiber where the operation is constant, since a decoder there need not reveal any of its other readings.
+
+\begin{lemma}[Transport at fixed slot counts]\label{lem:transport}
+From a bounded initial presentation of \(P\), and a bound \(b\) on the size of a competing presentation, one can choose a bounded reference presentation with linear space \(V\) as follows. For every competitor \((W,Q,C)\) within the bound and every linear \(A:X\to X\) satisfying \(Ao=o\) and \(A^*|_V=\mathrm{id}\), there is a presentation of the same \(P\) with space \(A^*W\) and the original numbers of quadratic and cubic slots. The new readings agree with the old ones on subspaces fixed pointwise by \(A\). In a quadratic presentation the explicit linears become \(A^*L\), with the same list length, and the polar covectors become \(A^*\partial Q_i\).
+\end{lemma}
+\begin{proof}
+We first construct the common tuple using global ranks. At total size \(v\) choose a growing threshold \(g(v)\) sufficient for joint surjectivity. The quadratic test ranges over all \(0\ne\lambda\in\F^j\) and the cubic test over all \(0\ne\mu\in\F^t\). A character involving a cubic has absolute bias at most \(2^{-\ar(\sum_h\mu_h d_3C_h)/8}\) by three differences, even with a quadratic term added. Milićević's bound makes this \(<2^{-v}\). The quadratic estimate gives the same conclusion for a character with nonzero quadratic coefficient vector and no cubic. A nontrivial character on a basis of linears is balanced. Fourier inversion of each point indicator gives full support on the formal cube.
+
+Upon failure eliminate a slot whose coefficient is one, using \eqref{eq:cubeliminate} or the quadratic elimination. Adjoin all new polar covectors and take a basis of the enlarged linear space. The expression for every old quadratic is linear in remaining quadratics plus a quadratic in the linears. Old cubics have weighted degree at most three, assigning weights \(1,2,3\) to the respective generators. The closure equations survive substitution. Every step decreases \((t,j)\) in lexicographic order and lower counts can increase by only a bounded function of the current counts. The tree of possible next integer counts is finitely branching and has no infinite branch. Thus its size and the thresholds encountered are bounded by an increasing function \(G(s)\) of the initial size \(s\).
+
+Regularize the reference alone, asking at its current size \(v\) for ranks exceeding \(G(v+b)\). The same descent bounds its final size. Now complete its union with any competitor using the original \(g\). Every failing combination has a nonreference pivot at its degree, because all combinations of reference slots indexed by nonzero vectors exceed every threshold in this completion. Hence the jointly surjective tuple can be taken as
+\[
+                   (T\,;\ Q_*,Y\,;\ C_*,Z),
+\]
+where \(T\) is a basis of a space containing \(W+V\), and the starred levels are the protected reference readings. Linears from \(V\) are represented by their linear expressions in \(T\).
+
+Define a substitution \(\sigma\) on these formal readings. Send \(T\) to \(A^*T\), keep \(Q_*,C_*\) fixed, and send \(Y\) to \(Y\circ A\). It commutes with complement on the linear and quadratic levels, since \(Ao=o\) and the reference polar covectors belong to \(V\). For each private cubic \(Z_i\) write
+\[
+       \partial Z_i=c_i Q_*+d_iY+D_i(T),\qquad \deg D_i\le2.
+\]
+The row vectors \(c_i,d_i\) indicate binary linear combinations. Choose a linear \(\gamma\) with \(\gamma(o)=1\), and set
+\[
+ E_i=\sigma(\partial Z_i)-(\partial Z_i)\circ A=c_i(Q_*-Q_*\circ A),
+ \qquad Z_i'=Z_i\circ A+\gamma E_i .
+\]
+The private quadratic terms and the whole term \(D_i(T)\) cancel. Each \(E_i\) is complement-invariant because \(A^*\partial Q_*=\partial Q_*\). It vanishes at both pins. Thus \(\partial(\gamma E_i)=E_i\), giving \(\partial Z_i'=\sigma(\partial Z_i)\). All values at the pins agree, and \(\sigma\) commutes with the raw translation on every generator. The reference cubic translation rules only involve reference lower readings.
+
+The old two decoder expressions agree at all inputs, so they agree as functions of \emph{every} formal assignment by surjectivity. Substitute the new generators in this identity. The reference side still evaluates to \(P\), so the competitor does as well. The same reasoning applied to the translation rules gives \eqref{eq:closed} for the reconstructed slots, with degrees preserved by their weighted expressions. At every fixed point of \(A\) all corrections vanish. Reading the original competitor expressions gives exactly its specified slots, even when their ranks decrease.
+\end{proof}
+
+\subsection{Minimum spaces and lists along chains}\label{sec:profiles}
+
+We need a rank test which can be retained by fixing finitely many vectors. For degree two the test in Lemma~\ref{lem:odd} has a witness on at most \(2R_2\) basis vectors of \(W^\perp\), using a nonsingular minor. Write \(F_3,G_3\) for the size and threshold functions in Karam's Theorem~1.4 for slice rank. For \emph{each} \(0\ne\mu\in\F^t\) require a subspace of \(W^\perp\) of dimension at most \(H_3=3F_3(R_3)\) on whose cube \(\sum_h\mu_h d_3C_h\) has rank at least \(R_3\). Three bounded index sets from any basis lie in their joint span. Failure implies restricted rank \(<G_3(R_3)\). In particular a witness certifies the rank used in Lemma~\ref{lem:odd}, while a failed test gives a possibly larger bound for elimination.
+
+\begin{lemma}\label{lem:minimum}
+Fix slot counts and caps, and use the preceding tests. Among regular presentations of minimum linear dimension the number of different spaces \(W\) is bounded independently of the arity.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:transport} to fix \(V\) before choosing a minimum \(W\). Collect one witness per nonzero coefficient vector in the joint span \(U\subseteq W^\perp\). Then
+\[
+        \dim U\le (2^j-1)\,2R_2+(2^t-1)H_3.
+\]
+Any \(A\) fixing \(U\) pointwise has \(U\subseteq(A^*W)^\perp\). The new readings agree on \(U\), so the same witnesses certify their required ranks.
+
+Set \(I=W\cap V\). If \(I\) contains an odd \(\beta\), fix \(V\) and map every basis vector \(\ell\) of a complement of \(I\) in \(W\) to \(\ell(o)\beta\). Extend by the identity on a complement of \(V+W\) in \(X^*\). This is a linear map on covectors preserving all evaluations on \(U\) and at \(o\). Its dual \(A\) fixes \(U,o\), and the transported regular space is \(I\). Minimality gives \(W=I\).
+
+If \(I\) is even, Lemma~\ref{lem:odd} gives an odd covector in \(W\), so \(o\notin U\). There are \(2^{n-\dim U-1}\) odd \(\eta\) annihilating \(U\). Balls of radius \(B\) about the elements of \(I\) contain at most \(2^{\dim I}\sum_{j'=0}^B\binom n{j'}\) covectors. In sufficiently large arity we can choose \(\eta\) outside all these balls. Repeat the preceding map with \(\eta\) in place of \(\beta\) on the chosen complement, keeping \(V\) fixed. The regular image lies in \(I+\langle\eta\rangle\), whose odd covectors all have weight \(>B\). This contradicts Lemma~\ref{lem:odd}. Thus in large arity all minimum spaces lie in the same bounded-dimensional \(V\). Below the uniform arity cutoff the whole dual has bounded dimension. Either case bounds the number of spaces.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:cubic}]
+Choose uniform caps for the starting presentations and process pairs \((t,j)\) in descending lexicographic order. At each pair set a linear cap covering all arrivals from larger pairs and choose the thresholds of Lemma~\ref{lem:odd} for that cap. A failed quadratic test gives a combination of global rank \(<R_2+2\dim W\). Eliminating it can add explicit linears. A failed cubic witness test gives global slice rank \(<G_3(R_3)+3\dim W\). Formula~\eqref{eq:cubeliminate} eliminates one cubic using boundedly many linears, quadratics and polar covectors. Substitute these expressions into the surviving derivative rules. Reserve the resulting counts at the smaller pair. At each fixed \(t\) the largest possible \(j\) is determined by arrivals from larger \(t\), so the construction is finite. When \(W=\langle L,\partial Q\rangle\) the same construction budgets \(\#L\) and uses \(\dim W\le\#L+j\). Fixed-slot transport preserves the explicit list length, whereas this regularization charges additions to the smaller pair's cap.
+
+Minimize \((t,j,\dim W)\) in the resulting finite range of regular presentations. Under \(J=J_\pi\), any presentation pulls back to one with space \(J^*W\). Failure of a test gives a strictly smaller pair within the caps. Passing the tests gives a profile no larger than before. Hence the minimum is nonincreasing, and on an equal-profile arrow \emph{every} source minimum transports to a target minimum.
+
+For each minimum space \(W\), mark the support of one short odd \(\alpha_W\) and of one vector \(v_W\) satisfying \(W(v_W)=W(o)\), \(\wt v_W\le\dim W\). For the second vector express the sum of the columns of a basis matrix for \(W\) in a column basis. Take the union over the bounded number of minimum spaces from Lemma~\ref{lem:minimum}. On an equal-profile arrow, the target marks \(v_{J^*W}\), and
+\[
+       1=(J^*\alpha_W)(v_{J^*W})
+        =\sum_{i\in\supp\alpha_W}(v_{J^*W})_{\pi(i)} .
+\]
+At least one marked source position therefore maps to a marked target position. A chain with as many arrows as possible profiles has an adjacent equality. This argument allows all identifications and unused slots.
+\end{proof}
+
+A consequence concerns transitive operations. Mark every short odd covector in every minimum space, taking the union of their supports. This union is intrinsic under coordinate automorphisms, nonempty, and has size bounded by \(B2^w\) times the number of minimum spaces. Thus a coordinate-transitive operation in the missing-width cubic-factor class has bounded arity.
+
+For example, let \(P=a e_3(t)=aLQ\) with \(L=e_1(t)\), \(Q=e_2(t)\), and \(n=\#t\equiv3\bmod4\). The quadratic presentation uses \(W=\langle a,L\rangle\) and \(\partial Q=0\). On \(a=L=1\), the tangent polar is dot product on the even \(t\)-space, of rank \(n-1\). Thus boundedly many linears alone cannot suffice for large \(n\). One quadratic and at most one linear reading give degree at most three. At the minimum \((j,w)=(1,2)\), refine a \(W\)-atom by \(a,L\). Every active refinement has nonconstant \(P\), by the high restricted rank, and every inactive one has constant \(P\). On a \(W\)-atom the decoder either ignores its one quadratic or uses it up to a constant. In the latter case rank \(>4\) on \(W^\perp\) ensures nonconstancy on every nonempty refinement. Hence the active flat is a union of \(W\)-atoms, forcing \(W=\langle a,L\rangle\). In contrast, \(Q+(1+a)t_i\) gives the same decoder with polar covector \(a+t_i\). The spaces \(\langle a,L,t_i\rangle\) are distinct. Counting all spaces at an arbitrary profile would already fail on this example.
+\Needspace{7\baselineskip}
+\section{The quartic of bounded essential rank}\label{sec:quartic}
+
+Let \(e_j(x)=\sum_{|S|=j}\prod_{i\in S}x_i\). At a word of weight \(w\) its value is \(\binom wj\bmod2\). In particular \(e_{2^i}\) reads bit \(i\) of \(w\), counting from zero. Green and Tao \cite[Theorem~1.4]{gt} showed that \(e_4\) has vanishing correlation with every classical cubic as its arity tends to infinity. Nevertheless \(d_4e_4\) has essential rank one because every entry on four distinct indices is one. Even the ordinary rank is at most three, as we shall see. This is the first order at which the low-essential-rank case in the preceding proof requires a new kind of reading.
+
+\begin{theorem}[Quartic structure]\label{th:quartic}
+For any family of Boolean quartics \(H\), the following bounds are equivalent, with each bound depending only on the others.
+\begin{enumerate}
+\item bounded \(\epr(d_4H)\) in the coordinate basis,
+\item bounded \(\pr(d_4H)\),
+\item a representation with uniformly bounded \(b\),
+\begin{equation}\label{eq:quartic}
+     H(x)=C(x)+e_4(Ax)+\sum_{\nu=1}^{b}G_\nu(x)H_\nu(x).
+\end{equation}
+\end{enumerate}
+Here \(C\) has degree at most three, \(A\) is binary linear with arbitrary output dimension, and the factors in each product have positive degrees with sum at most four.
+\end{theorem}
+
+Tao and Ziegler \cite[Lemma~6.4 and Theorem~6.6]{tz} integrate symmetric multilinear expressions using divided powers on a bounded-codimension subspace. Here a completion of the given tensor controls its values only on disjoint supports. The main task is to recover genuine alternating bilinear forms from the two-by-two partition terms, then identify what is left on the original coordinates.
+
+\begin{proof}
+Put \(T=d_4H\) and let \(R\) bound the rank of an off-diagonal completion. On four vectors of pairwise disjoint support this completion agrees with \(T\) by multilinearity.
+
+\emph{Bilinear readings on disjoint supports.}
+Collect the covectors from its one-by-three terms in a space \(D\), and the ordered bilinear factors of the two-by-two terms and their transposes in a space of at most \(4R\) matrices. Keep a transpose-stable subspace of discarded matrices, each vanishing on disjoint pairs from \(D^\perp\). If a matrix outside it has essential matrix rank below a threshold \(H_0\), its off-diagonal entries are a sum of fewer than \(H_0\) outer products. Adjoin the covectors on both sides to \(D\), then discard this matrix and its transpose. The stated vanishing property persists. At most \(4R\) enlargements occur, even if \(H_0\) grows as a specified function of \(\dim D,R\).
+
+Let the matrices \(M=(M_1,\ldots,M_s)\) represent a basis of the surviving quotient. On disjoint pairs from \(K=D^\perp\) reversal acts on their value vector by a fixed linear map. We claim that on four disjoint, bounded coordinate sets, vectors \(u_i\in K\) can realize all six pair readings \(M(u_i,u_j)\), \(i<j\), independently. Fix \(q>6s\). For each edge \(ij\) and each \(0\ne\lambda\in\F^s\), reserve two disjoint sides on which \(\sum_\ell\lambda_\ell M_\ell\) has matrix rank at least \(q+2\dim D\). Karam's Theorem~1.7 gives such sides, and a nonsingular minor bounds their sizes. Reserve all sets disjointly with \(H_0\) sufficiently large, paying at most two rank units per previously used coordinate. Unite the sides belonging to each of the four positions and intersect each resulting coordinate span with \(K\). Every reserved rank survives with value at least \(q\). A nontrivial character of the six readings detects some edge. Conditional on the other two vectors its phase is a bilinear form of rank at least \(q\) on that edge plus affine terms. Its absolute bias is at most \(2^{-q}\), by averaging one endpoint first. Fourier inversion proves the claim.
+
+\emph{Recovering alternating forms.}
+On four disjoint vectors in \(K\), the completion now expresses \(T\) as three bilinear pairings of the edge values on opposite edges. In increasing orientations the three pairings are the same symmetric pairing \(\mu\) on \(E=\F^s\). To check this, realize arbitrary values \(a,b\) on the two edges of one matching and zero on the others. A permutation taking the oriented matching to another one identifies the pairings, since reversed zero values remain zero. Interchanging the two oriented edges gives symmetry of \(\mu\).
+
+Each member of a basis of \((E/\operatorname{rad}\mu)^*\) is \(\mu(a,-)\) for some \(a\). Choose boundedly supported disjoint \(u,v\in K\) realizing \(M(u,v)=a\). Define the globally alternating form \(S_a(x,y)=T(u,v,x,y)\). Enlarge \(D\) by coordinate covectors of these two supports and the contractions with \(u,v\) of the matrices in both orientations, for every chosen \(a\). For disjoint \(x,y\) in the new annihilator, only the \(uv|xy\) matching contributes, so \(S_a(x,y)=\mu(a,M(x,y))\). In the quotient coordinates just chosen let \(S\) collect these forms and let \(\bar\mu\) be the induced pairing. The tensor
+\begin{equation}\label{eq:pairings}
+ T_0(x_1,x_2,x_3,x_4)=
+       \sum_{\{ij\}\{hl\}}\bar\mu\big(S(x_i,x_j),S(x_h,x_l)\big)
+\end{equation}
+is globally alternating. With two equal arguments one term vanishes and the other two cancel. The residual \(T+T_0\) vanishes on four disjoint vectors annihilating the enlarged \(D\). A zero quotient or pairing gives \(T_0=0\).
+
+\emph{The residual coefficients.}
+Color the input coordinates by their columns in a basis matrix of \(D\). For each color with fewer than eight coordinates, group all quartic monomials meeting these coordinates into a bounded sum of a coordinate times a cubic, assigning each monomial once. Within every remaining color the differences \(e_i+e_j\) lie in \(D^\perp\).
+
+We use an incidence calculation on the \(t\)-subsets of \([m]\), \(m\ge2t\). The functions whose sums vanish on the \(2^t\) transversals of every system of \(t\) disjoint pairs are precisely the span of \(1[J\subseteq I]\) with \(|J|<t\). Here all sums are binary. To see this, call \(J=\{j_1<\cdots<j_p\}\) standard if \(j_i\ge2i\). Match each \(j_i\) to a different smaller element outside \(J\), which is possible greedily. The inclusion functions for standard sets of sizes \(p\le t\) are independent. In a dependence choose largest \(p\), then the colexicographically least participating standard \(J\) of size \(p\). Sum on the transversals of its \(p\) pairs with \(t-p\) fixed unused positions added to each transversal. A contributing size-\(p\) set must pick one element of each pair. Every other such transversal precedes \(J\) in colex order, and smaller sets cancel. This detects the chosen coefficient. To count the standard sets, reflect each nonstandard membership word through its first excess of selected over unselected positions. This bijects nonstandard \(p\)-sets with all \((p-1)\)-sets, giving \(\binom mp-\binom m{p-1}\) standard sets. The counts telescope to \(\binom mt\), so the functions form a basis. The same test with \(p=t\) excludes all top-size coefficients in an annihilating function. Every lower inclusion function has an untested pair and annihilates the transversal sum.
+
+Fix a color multiplicity pattern \((a_c)_c\) in a four-set \(I\), and write \(I_c\) for the part of color \(c\). Test the residual on four disjoint differences from same-color pairs. Its coefficient array annihilates the tensor product of the transversal-sum subspaces in the occupied colors. The annihilator of a tensor product of subspaces is the sum of the dual spaces having one factor in a corresponding annihilator, by taking adapted bases. Hence the array is a sum, over \(c\) and \(j<a_c\), of expressions
+\[
+       \sum_{\substack{J\subseteq I_c\\|J|=j}}
+           b\big(J,(I_{c'})_{c'\ne c}\big).
+\]
+Such an expression is the degree-four coefficient on \(I\) of \(e_{a_c-j}(x_c)B(x)\), where \(B\) has the displayed coefficients in degree \(4-a_c+j\). Terms with repeated variables have lower degree. The top terms in this product have precisely the specified color pattern. The number of colors, patterns and values of \(j\) is bounded in terms of \(R\). A constant \(B\) leaves an \(e_4\) on one color.
+
+\emph{Integration.}
+For an alternating bilinear form \(D'\) write \(\Pf(D')\) for its three matching products as in \eqref{eq:pairings}, and choose a quadratic \(q_{D'}\) with polar \(D'\). In a coordinate expansion of \(\bar\mu\), diagonal terms give \(\Pf(D')\). Two transposed off-diagonal entries give \(d_4(q_{D'}q_{D''})\), by distributing the four directions. In particular,
+\[
+       \Pf(D'+D'')=\Pf(D')+\Pf(D'')+d_4(q_{D'}q_{D''}).
+\]
+The identity \(d_4e_4=\Pf(d_2 e_2)\) follows on basis quadruples, with value one on distinct indices and zero otherwise. This includes the colorwise \(e_4\)'s. Combine all divided squares using the last two identities, at the expense of boundedly many quadratic products. Every alternating form is a pullback of \(d_2e_2\) on an even-dimensional cube. This follows by dividing by its radical and using the classification of symplectic forms and nonsingularity of the off-diagonal-ones matrix in even dimension. Thus the one remaining divided square integrates to \(e_4(Ax)\). Equality of fourth polars leaves a cubic difference. This proves \eqref{eq:quartic}.
+
+Conversely \(d_4e_4(Ax)\) costs at most three partition terms. For degrees \(i,4-i\) a product costs at most \(\binom4i\) by allocating directions. Smaller degree sums cost zero. Ordinary partition rank bounds essential rank by using the tensor itself as completion.
+\end{proof}
+
+\subsection{Integer carries}
+
+For binary coefficients \(w_i\) put \(S_w=\sum_i w_i\tilde x_i\), where a tilde denotes the integer \(0\) or \(1\). If \(c_I\) counts the rows of \(A\) containing all columns indexed by \(I\), expansion of each row parity gives
+\begin{equation}\label{eq:liftweight}
+ |Ax|\equiv\sum_i c_i\tilde x_i-2\sum_{i<j}c_{ij}\tilde x_i\tilde x_j+
+             4\sum_{i<j<h}c_{ijh}\tilde x_i\tilde x_j\tilde x_h\pmod8 .
+\end{equation}
+Indeed integer parity is \((1-\prod_i(1-2\tilde x_i))/2\) on its selected inputs. Bit two of \eqref{eq:liftweight} gives \(e_4(Ax)\). The middle term is a quadratic reading modulo four. Replacing the integer sum by its binary residue before taking its next bit loses the carry.
+
+\begin{lemma}[Eliminating a low-rank carry]\label{lem:carry}
+If the binary off-diagonal coefficient matrix \((c_{ij}\bmod2)_{i\ne j}\) has a completion of bounded matrix rank, the quadratic sum \(\sum_{i<j}c_{ij}\tilde x_i\tilde x_j\bmod4\) is a function of boundedly many cyclic linear readings and twice one binary quadratic. If its alternating completion has rank \(2s\), at most \(3s\) cyclic linears suffice.
+\end{lemma}
+\begin{proof}
+Integer multiplication, including the diagonal, gives the exact identity
+\begin{equation}\label{eq:intcarry}
+        S_uS_v-S_{u\wedge v}
+        =\sum_{i<j}(u_i v_j+v_i u_j)\tilde x_i\tilde x_j .
+\end{equation}
+Decompose an alternating rank-\(2s\) matrix into \(s\) symplectic pairs \(uv^{\mathsf T}+vu^{\mathsf T}\). Let \(m_{ij}\) be the sum of their integer coefficients on the right of \eqref{eq:intcarry}. The difference from \(c_{ij}\) is even. The remaining term modulo four is twice the binary quadratic with coefficients \((c_{ij}-m_{ij})/2\bmod2\). Each pair uses \(S_u,S_v,S_{u\wedge v}\). This accounts for overlaps between pairs as well as the high bits of the original coefficients.
+
+Any completion of a symmetric off-diagonal array is symmetric. One of rank \(a\) has form \(UMU^{\mathsf T}\), where \(U\) has \(a\) independent columns spanning its image and \(M\) is symmetric. Off-diagonal entries of \(M\) give paired products as above. A diagonal term \(uu^{\mathsf T}\) contributes \(\binom{S_u}{2}\), determined modulo four by \(S_u\bmod8\). Again the even remainder contributes twice a binary quadratic. A pre-existing linear part can be included in the cyclic readings.
+\end{proof}
+
+The two rank conditions in this lemma can differ without bound. In even dimension the matrix with ones off the diagonal and zeros on it has full rank. Filling the diagonal with ones gives rank one. Thus the essential rank is the relevant test even for a single row of \(A\) containing all columns.
+
+\subsection{Two impossible nine-slot tables}\label{sec:nine}
+
+Take \(H_n=e_4(x)\) with \(n\equiv7\bmod8\). It is pinned and \(\Delta_oH_n=1\). With default slot \(9\), its all-to-default minor is \(y_9\). Both of the following replacements have the same pins and the same raw complement difference.
+\begin{align}
+   H'(y)&=y_9+\prod_{i=1}^4(y_i+y_9)+\prod_{i=5}^8(y_i+y_9),\label{eq:nonsym}\\
+   H''(y)&=e_1(y)+e_3(y)+e_4(y).\label{eq:sym}
+\end{align}
+In nine variables the raw complement differences of \(e_3,e_4\) are both \(e_2\), as follows by expanding at \(o+y\). Thus even the fully symmetric prescription \eqref{eq:sym} is compatible with the derivative. Neither table is a minor.
+
+Indeed, on four distinct target positions the degree-four coefficient of any minor is the product modulo two of the four bucket sizes. The two disjoint quartics in \eqref{eq:nonsym} force the first eight buckets odd, but the coefficient on \(1,2,5,6\) is zero. In \eqref{eq:sym} all nine buckets must be odd. The singleton values are one, so each size is \(5\) or \(7\bmod8\). The weight-two values are zero. Of \(5+5,5+7,7+7\) only the first has bit two zero. All nine sizes would be \(5\bmod8\), giving total \(5\bmod8\). This contradicts the source arity.
+
+There is also a quantitative distinction on subspaces. For any linear subspace \(U\), the fourth Gowers moment \(\|(-1)^{e_4}\|_{U^4(U)}^{16}\) is at least \(1/8\). With \(B=d_2e_2\), three independently sampled uniform directions are pairwise \(B\)-orthogonal with probability at least \((1/2)(1/4)\). All matching products then vanish for every fourth direction, and averaging that direction always yields zero or one. Conversely, the positive-depth reading \(|x|/8\bmod1\) has third polar \(\tfrac12\sum_i h_{1i}h_{2i}h_{3i}\bmod1\). Its essential rank is zero and its phase mean is \((3/4)^n\). Ordinary analytic rank alone cannot supply disjoint coordinate switches at positive depth.
+
+These obstructions concern a prescribed table. For large \(n\) of this residue class, \(e_4\) itself has a parity minor on any fixed odd number of slots. Put four ordinary coordinates in each of the first \(r-1\) buckets and the remainder in the last. On the other hand the pinned quintic \(ze_4(x)\) misses width six. Every nonzero monomial of a minor contains the image of its gate, and block symmetry would force it to contain the entire gate block. Restricting \(z=1\) shows that this missing-width family requires unboundedly many classical cubic probes. A decoder on \(b\) bits has sign Fourier coefficients of total absolute value at most \(2^{b/2}\), so bounded cubic-probe complexity would give correlation at least \(2^{-b/2}\) with some cubic, contrary to \cite[Theorem~1.4]{gt}.
+\Needspace{7\baselineskip}
+\section{Avoiding minors and mixed quadratic readings}\label{sec:mixed}
+
+At a missing width, a few group weights may lie outside the subgroup generated by the frequent ones. A minor can send one of those positions to a coordinate that is still essential, even though the child has a smaller presentation (Figure~\ref{fig:descent}). To turn a decrease of group order into a statement about coordinate lists, we retain a small minor of the child which certifies its level in a hierarchy.
+
+\subsection{A hierarchy of avoiding minors}
+
+Work in a minor-closed class of pinned operations of degree at most \(d\). For \(S\subseteq[n]\), call \(h\) an \emph{\(S\)-avoiding minor} of \(f\) if a substitution into slots \((y_1,\ldots,y_p,t)\) sends \(S\) to \(t\) and has value \(h(y)\) for both values of \(t\). Identifying \(t\) with \(y_1\) exhibits an ordinary minor. Fix a positive list budget \(B\). Define
+\[
+ \Dcal_0=\varnothing,\qquad
+ f\in\Dcal_{j+1}\ \Longleftrightarrow\
+ \exists S,\ |S|\le B,\quad
+     \text{every \(S\)-avoiding minor of \(f\) lies in \(\Dcal_j\)}.
+\]
+These classes are increasing. To see minor-closure, push \(S\) forward along an arrow and compose an avoiding realization of the child with that arrow.
+
+\begin{lemma}\label{lem:avoid}
+If the class is contained in \(\Dcal_L\) for uniform \(B,L,d\), it has bounded lists with adjacent overlap on every ordinary chain of \(L\) arrows.
+\end{lemma}
+\begin{proof}
+A realization of an avoiding minor of arity \(p\) can be compressed to at most \(d\,2^{p+1}\) source positions outside the default \(t\). Switch each such position between \(t\) and its proposed slot. Agreement on all \((y,t)\) is a Boolean indicator of that degree bound, one at the original assignment. Sparse nonvanishing supplies the compressed realization. The same argument compresses an ordinary minor by adjoining an unused default before applying switches.
+
+We claim that each \(f\notin\Dcal_j\) has a minor of bounded arity outside \(\Dcal_j\), with the arity bound depending only on \(d,B,j\). At \(j=0\) use the unary diagonal. For the induction, let \(f\notin\Dcal_{j+1}\). For every \(|S|\le B\) there is an \(S\)-avoiding minor outside \(\Dcal_j\). Pass to a bounded-arity minor of it outside \(\Dcal_j\) by induction, compose the realization, and compress it. Its support of positions away from the default is disjoint from \(S\) and has size bounded, say by \(h\). Thus no \(B\) points meet all such supports.
+
+There is already a bounded subfamily with no \(B\)-point transversal. Choose one support at the root and branch on its points. At each node choose a support disjoint from the points selected on the path and branch on its points, through depth \(B\). A putative \(B\)-point transversal must supply a new point at each visited node, including the node at depth \(B\). The union of the tree's supports has size at most \(h(1+h+\cdots+h^B)\). Keep its coordinates individually and identify all others into a single coordinate. In the resulting minor any proposed \(B\)-set still misses some stored support. The witnessing substitution for that support sends the collapsed position to the default and gives the same minor outside \(\Dcal_j\) for both default values. This proves the claim at level \(j+1\).
+
+For \(f\) of least level \(j\ge1\) mark one qualifying \(S(f)\). Also mark the compressed support \(T(f)\) of a bounded-arity minor outside \(\Dcal_{j-1}\) from the claim. On an equal-level arrow \(f\xrightarrow{\pi}g\), if \(\pi(S(f))\) missed \(T(g)\), the compressed realization for \(g\) would compose to an \(S(f)\)-avoiding minor outside \(\Dcal_{j-1}\). Thus the two lists overlap there. Levels do not increase, and there are at most \(L\) positive levels.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+  box/.style={draw=ink!72,fill=wash,rounded corners=2pt,inner sep=4pt,
+      align=center,font=\small,text width=3.44cm,minimum height=.86cm},
+  wall/.style={box,draw=ochre!70,fill=ochre!5},
+  flow/.style={->,draw=ink,line width=.7pt},
+  lab/.style={fill=white,inner sep=1.6pt,font=\footnotesize,align=center}]
+\node[box] (a) at (0,0) {Degree at most four\\cubic factors};
+\node[box] (b) at (4.55,0) {Minimum profile\\short odd covector};
+\node[box] (c) at (9.1,0) {Stable level\\adjacent overlap};
+\node[box] (d) at (0,-1.65) {Degree at most five\\quartic factors};
+\node[box] (e) at (4.55,-1.65) {Essential rank\\lift or extract a carry};
+\node[box] (f) at (9.1,-1.65) {At \(r=3\), averaging\\or subgroup descent};
+\node[wall] (g) at (4.55,-3.25) {Anchored carry, \(k\ge4\)\\probe symmetry fails};
+\node[box] (h) at (9.1,-3.25) {\(\Dcal_{j+1}\longrightarrow\Dcal_j\)\\along avoiding minors};
+\draw[flow] (a)--(b); \draw[flow] (b)--(c);
+\draw[flow] (d)--(e); \draw[flow] (e)--(f);
+\draw[flow] (f)--(h); \draw[flow] (h.east)--++(.4,0)|-(c.east);
+\draw[->,dashed,draw=ochre] (e)--(g);
+\end{tikzpicture}
+\caption{Both arguments produce adjacent overlap at a stable level. The upper route uses a minimum presentation profile. The lower level counts how often bounded exceptions can be sent to a free default. The dashed arrow locates the obstruction to simultaneous probe symmetry.}\label{fig:descent}
+\end{figure}
+
+\subsection{The anchor and the mixed lifting lemma}
+
+Introduce a spare bit \(u\), called the anchor. Represent \(f(x)\) for \emph{both} values of \(u\) by a decoder reading \(u\), a group sum
+\[
+       L=\sum_{i=1}^n a_i\tilde x_i+a_*\tilde u\in G,
+\]
+quadratics \(R_h\) modulo four, binary quadratics \(Q_l\), and classical cubic and quartic slots \(C,F\). The group \(G\) is a finite abelian \(2\)-group. Degrees of integer polynomials modulo four refer to their squarefree multilinear expansions on bits. Normalize all slots at zero. For a quadratic \(R(v)=\sum_i l_i v_i+\sum_{i<j}a_{ij}v_iv_j\) on the integer bits \(v=(\tilde x,\tilde u)\), in its native ring put
+\begin{equation}\label{eq:compR}
+ D_R(v)=\sum_i\Big(2l_i+\sum_{j\ne i}a_{ij}\Big)v_i,\qquad
+ R(\one-v)-R(v)=R(\one)-D_R(v).
+\end{equation}
+Add \(D_R\) to the group readings and do the same modulo two for each \(Q\). Adjoin the normalized complement derivatives of each quartic and cubic, in descending order. Thus every raw complement change is a function of earlier levels. Pullback by identifications preserves the identities, including identifications with the anchor. An edge with both endpoints in one fiber adds to that fiber's linear coefficient.
+
+The tests below use the \emph{ordinary} coordinates \(x\). For degree two take the off-diagonal binary matrices of \(R_h\bmod2,Q_l\) there. For \(s=3,4\) take the ordinary order-\(s\) polars. At each tested level require essential rank at least its threshold for \(\sum_i\lambda_i T_i\) for every coefficient vector \(0\ne\lambda\) over \(\F\). The threshold may depend on the slot counts, \(|G|\) and target arity. Individual tests would miss the relation \(R_2-R_1=2z\bmod4\) when \(R_1=\sum_i v_iw_i\) and \(R_2=R_1+2z\). Each matrix alone has arbitrarily large essential rank, although their two high bits recover a singleton.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Mixed table lifting]\label{lem:mixedlift}
+Fix an odd target arity \(r\), set \(u=p(y)=\sum_j y_j\bmod2\), and choose the target slots only for the ordinary inputs. At a tested level \(s=2,3,4\), sufficiently large joint essential rank realizes all prescribed normalized complement-invariant changes of degree at most \(s\) in its tables, while fixing every lower table. A change to a mod-four slot has integer multilinear degree at most two modulo four.
+\end{lemma}
+\begin{proof}
+Compress an initial realization to boundedly many exceptional coordinates as in Theorem~\ref{th:lift}. At every fixed row an ordinary input is affine over the integers in its switch. Ring coefficients may be represented by nonnegative residues before taking bits. Bit \(j\) of a sum of bit monomials of degree \(\le l\) has Boolean degree at most \(l2^j\), as seen by taking the coefficient of \(T^{2^j}\) in \((1+T)^{\rm sum}\), allowing repeated monomials. Thus the indicator of all lower and current table entries has a Boolean degree bound \(D\) depending only on the stated data. Under further switches the compressed table has probability at least \(2^{-D}\).
+
+Use Fourier characters in each table's native group. For a normalized complement-invariant change of integer degree two, the products
+\[
+           (y_i-y_b)(y_j-y_b),\qquad i,j\ne b,
+\]
+span all possibilities over the native ring, including \(i=j\). Indeed their restrictions to \(y_b=0\) are all nonconstant monomials of degrees one and two. The other slice is determined by complement, and the products are invariant. This also works in the binary ring. A character detecting the desired vector change therefore detects some common product, with coefficients \(m_h\bmod4,n_l\bmod2\) on the respective tables, jointly nonzero. Explicitly each coefficient sums that character's row coefficients times the product's values in the appropriate ring.
+
+On two disjoint reserved sets of ordinary coordinates use independent switches between the default \(b\) and the indicated slots. In the double difference of the character's phase, linear group terms and all terms involving a fixed anchor drop out. The cross matrix modulo four is the restriction of
+\[
+               A=\sum_h m_h A_{R_h}+2\sum_l n_l A_{Q_l},
+\]
+where now the \(A_{R_h}\) are their native off-diagonal matrices. If some \(m_h\) is odd, the binary reduction detects a nonzero vector in the joint test. Otherwise all \(m_h\) are even and \(A/2\bmod2\) detects the nonzero vector \(((m_h/2)_h,(n_l)_l)\). Reserve a disjoint rectangle of binary rank at least \(q\) in the corresponding matrix. The rank and bounded-size results of \secname{sec:lift} apply in order two.
+
+For the odd case use independent uniform binary switch vectors \(w,w'\) on one side. Two Cauchy--Schwarz steps, averaging the difference of two independent switch vectors on the other side, bound the fourth power of the conditional bias by
+\[
+          \E_{w,w'}\prod_i
+           \left|\frac{1+\mathrm i^{(A(w-w'))_i}}2\right|^2
+          \le(3/4)^q .
+\]
+Among the row parities \(q\) are independent uniform bits, and an odd entry costs a factor \(1/2\). In the even case each row with odd halved entry contributes zero instead, giving \(2^{-q}\).
+
+For \(s=3,4\), use the binary products of \(s\) differences in Theorem~\ref{th:lift}. The mixed difference in disjoint switch groups kills the lower native characters because each monomial in an integer quadratic involves at most two different groups, even if its values have order four. The fixed anchor lowers the ordinary degree of any term containing it. The surviving polar belongs to a nonzero binary coefficient vector at level \(s\). Allocate bounded disjoint sets separately for every detecting character and make each bias \(<2^{-D-2}\), paying for all deletions as in Theorem~\ref{th:lift}. Inversion on the product of cyclic table groups changes the point probability by at most twice this bound. This gives one ordinary substitution for all requested changes.
+\end{proof}
+
+\subsection{When the frequent weights generate the total}
+
+Let \(H=\langle a_i:1\le i\le n\rangle\subseteq G\), \(K\) its subgroup generated by weights occurring at least \(r|G|\) times, and \(\sigma=\sum_i a_i\), counting only ordinary positions. Suppose \(\sigma\in K\). Multiplication by the odd number \(r\) is invertible on \(G\). Fill each of the first \(r-1\) buckets with ordinary weights summing to \(r^{-1}\sigma\), using fewer than \(|G|\) copies of each frequent generator per bucket. The last bucket has the same sum. With \(u=p(y)\), all group tables and the anchor itself are now symmetric.
+
+For a classical slot \(V\), once the lower tables are symmetric the raw difference \(g(y)\) between its present table and its complement is symmetric and complement-invariant. The table \(p(y)g(y)\) has that difference and the correct value at zero. Its binary degree is at most the declared degree of \(V\), since the ordinary substitution and \(u=p(y)\) are binary linear. Thus Lemma~\ref{lem:mixedlift} can impose symmetry on all slots of that level while keeping the lower tables. At degree two this applies directly to binary quadratics when there are no mod-four quadratic slots.
+
+At arity three we can symmetrize both kinds of quadratic together. Let \(\rho\) be a cyclic rotation of the three slots and \(V\) a current quadratic table in its native ring. Prescribe
+\begin{equation}\label{eq:average}
+       V_{\rm sym}=3^{-1}\big(V+V\circ\rho+V\circ\rho^2\big).
+\end{equation}
+Every weight layer in the ternary cube is a single cyclic orbit. The raw complement difference in \eqref{eq:compR} is symmetric already. Thus the change vanishes at zero and is complement-invariant. After substituting the anchor, \(V\) can have an integer cubic term modulo four. Its coefficient on \(y_1y_2y_3\) is fixed by every permutation, so it cancels in \(V_{\rm sym}-V\). The change has native degree at most two. Lemma~\ref{lem:mixedlift}, followed by the cubic and quartic lifts, gives symmetric tables for the entire decoder. Independence of its scalar output from \(u\) makes the ordinary assignment alone a genuine symmetric minor of \(f\).
+
+\begin{proof}[Proof of Theorem~\ref{th:mixed}]
+Normalize the family as in \secname{sec:minor}. In case~(2) use the exact degree reduction \cite[Theorem~5.1]{cubic} to start with boundedly many classical quartic-or-lower readings. In case~(1) start with the given group and cubic-or-lower slots. In both cases add the spare anchor and complement data. Case~(1) has a uniform scalar degree bound as required in Lemma~\ref{lem:avoid}. The \(j\)-th bit of a cyclic linear sum has degree \(\le2^j\), and the decoder reads boundedly many bits.
+
+Test each level on ordinary coordinates. If an upper test fails, take the combination indexed by the offending nonzero vector, splitting off its terms involving the anchor as \(u\) times a lower-degree ordinary polynomial. In degree four apply Theorem~\ref{th:quartic} to the ordinary part. The boundedly many product factors have degrees at most three. Equations~\eqref{eq:quartic} and~\eqref{eq:liftweight} replace the exceptional term by linear residues, one mod-four quadratic and a binary cubic. Eliminating a quartic pivot therefore increases only lower counts. In degree three, Lemma~\ref{lem:21} and \eqref{eq:cubeliminate} eliminate a cubic the same way using at most quadratics.
+
+At degree two, suppose the failing vector has a binary pivot. Express that bit using the other binary slots and reductions of the mod-four slots, together with cyclic linears by Lemma~\ref{lem:carry} reduced modulo two. Its doubled binary quadratic drops out. If there is no binary pivot, take the indicated sum of mod-four slots with coefficients \(0,1\) and solve for one slot with coefficient one. Lemma~\ref{lem:carry} expresses the ordinary part using bounded cyclic linears and twice one binary quadratic. A term \(u\sum_i c_i\tilde x_i\) is read from the anchor and one linear residue. In each elimination adjoin complement readings for newly introduced slots and substitute into all stored lower-level expressions. Taking derivatives in descending order adds no slot at the eliminated degree. In case~(1) no quartic or mod-four quadratic is introduced.
+
+Once all tests pass, in case~(1) the classical construction at odd \(r\), and in case~(2) formula~\eqref{eq:average} at \(r=3\), force \(\sigma\notin K\). Otherwise the preceding symmetric minor contradicts the missing width. Mark \(S=\{i:a_i\notin K\}\). Its size is at most \(r|G|^2\), and \(K\) is proper in \(H\). For any \(S\)-avoiding minor move the old anchor and the free default into the new anchor. Both values of this common bit give the child's scalar. Each ordinary bucket sum belongs to \(K\), so the subgroup generated by the new ordinary weights lies in \(K\). All complement identities persist on this substitution.
+
+The lexicographically decreasing tuple is
+\[
+   \big(\#F,\ \#C,\ \#R_{\bmod4},\ \#Q_{\bmod2},\ \log_2|H|\big).
+\]
+A regularization decreases a slot count. An avoiding step decreases the last entry and leaves the displayed counts available without increase. Later counts and the ambient group order after an elimination are bounded functions of the previous parameters and the thresholds. The finitely branching tree of integer bounds starting from the initial caps has no infinite branch, hence has finite height. Choose \(B\) to cover all exception sizes in it. Induction from the leaves, advancing one \(\Dcal\)-level for an avoiding step and none for a change of presentation of the same scalar, puts the whole family in some fixed \(\Dcal_L\). Lemma~\ref{lem:avoid} gives the conclusion.
+\end{proof}
+\section{Two quintics and a mixed example}\label{sec:quintics}
+
+A symmetric Boolean polynomial in ordinary inputs can remember their weight modulo eight. One extra coordinate then suffices to distinguish several levels of choice. In the following constructions \(z\) is a separate input, \(N\) counts the ordinary inputs, and \(b_j(s)\) denotes bit \(j\) of \(s\bmod8\).
+
+\begin{proposition}\label{prop:q}
+For \(N\equiv4\bmod8\), \(Q_N=z+e_3+e_5\) is pinned, has first missing width three and satisfies ordinary one-arrow choice on its minor closure. Its degree is five for \(N\ge12\).
+\end{proposition}
+\begin{proof}
+Write \(Q_N=z+\psi(|x|)\), where \(\psi(s)=b_0(s)(b_1(s)+b_2(s))\) is supported on \(3,5\bmod8\). A minor has one gate image \(g\) and ordinary bucket residues \(m_i\) summing to four modulo eight. To compare an input and its complement together, encode the two ordinary values by \(v(s)=2\psi(s)+\psi(4-s)\). Its successive values are
+\[
+                        (0,1,0,2,0,2,0,1).
+\]
+Including the gate in the chosen subset flips both bits of this signature relative to omitting it, up to a fixed common flip of the complement bit. If the gate and two companions were interchangeable, their singleton signatures would force all three ordinary residues to be odd. The pair of companions then has signature zero and a pair containing the gate has signature three, since both ordinary sums are even. Hence the gate belongs to an interchangeable class of size at most two in every minor. This excludes width three. Sending ordinary counts \(1,3\) to two slots and sending \(z\) to the first gives binary OR. Extra multiples of eight do not change the table. OR on the even block supplies width two.
+
+Interchangeability means that the corresponding transposition preserves the function. This gives equivalence classes, since the transpositions of a connected graph generate its full symmetric group. Equal ordinary residues away from the gate are interchangeable, so there are at most nine classes. Mark all classes of size at most two, at most 18 positions. Given any source presentation, its gate is marked and its image is again a gate in the transported presentation, hence marked at the target. This gives overlap on every arrow.
+\end{proof}
+
+\Needspace{5\baselineskip}
+\begin{proposition}\label{prop:p}
+For \(N\equiv7\bmod8\), \(P_N=z+e_2+e_5\) is a pinned quintic with no minor symmetric on two blocks each of size at least five. For \(N\ge23\) its first missing width is five. On the common minor closure four ordinary arrows suffice for adjacent overlap, but bounded lists can miss even on an injective single arrow.
+\end{proposition}
+\begin{proof}
+Put \(\phi(s)=b_1(s)+b_0(s)b_2(s)\). It is one at residues 2, 3, 5 and 6. Recording the ordinary bucket sizes gives the representation
+\begin{equation}\label{eq:clock}
+                y_g+\phi\Big(\sum_i m_i\tilde y_i\Big),\qquad
+                   \sum_i m_i=7\bmod8 .
+\end{equation}
+Set \(v(s)=2\phi(s)+\phi(7-s)\), with table \((0,1,3,2,1,3,2,0)\). Write \(\oplus\) for bitwise exclusive-or on two-bit integers. As above, the signature of a subset of gate bit \(\epsilon\) and ordinary sum \(s\) is \(v(s)\oplus3\epsilon\), up to a fixed flip. Compare the gate of residue \(h\) with four companions in its block. Their singleton signatures leave just two choices \(a,b\) for each companion. The following is the complete layer test.
+\begin{center}\small
+\begin{tabular}{@{}c c l@{\qquad}c c l@{}}
+\toprule
+\(h\)&\(a,b\)&Surviving four&\(h\)&\(a,b\)&Surviving four\\
+\midrule
+0&2,5&none&4&3,6&none\\
+1&3,6&none&5&0,7&\(0,0,0,0\)\\
+2&0,7&\(0,0,0,0\)&6&1,4&\(4,4,4,4\)\\
+3&1,4&none&7&2,5&none\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(j=0,\ldots,4\) copies of \(b\), and each weight \(w=0,\ldots,5\), form all \(v(\epsilon h+ia+lb)\oplus3\epsilon\) with \(\epsilon+i+l=w,\ 0\le i\le4-j,\ 0\le l\le j\). Retain the multiset exactly when the signature is unique for each \(w\). This tests 40 candidate multisets. Since any four companions can be used, every companion has residue \(a=0\) when \(h=2,5\), or \(a=4\) when \(h=6\).
+
+Let \(s\) be any subset sum in the other block. Swapping the gate with one companion, with zero to three further companions present, requires
+\[
+       v(s+ja+h)\oplus v(s+ja+a)=3,\qquad j=0,1,2,3 .
+\]
+For \((h,a)=(2,0),(6,4)\) this gives \(s\in\{0,1,4,5\}\). Equal singleton signatures in that block permit only all zeros, all fives, or a mixture from \(\{1,4\}\). Two fives or two ones give a forbidden sum. With one one and the remaining fours, the pairs \(1+4\) and \(4+4\) have distinct signatures. Thus only all zeros or all fours survive, contradicting the odd total. For \((h,a)=(5,0)\) one gets \(s\in\{0,1,2\}\). The three singleton signatures are distinct. Three ones or two twos give a forbidden subset sum, so only zeros survive and the total is five. This proves the exclusion.
+
+For widths two, three and four, put respectively \((1,6)\), \((0,2,5)\) and \((2,7,7,7)\) in the gate block, gate first, with zero residues in the other block. The layer values are \((0,1,1)\), \((0,1,0,1)\) and \((0,0,1,1,1)\). The largest required ordinary total is 23. Each remaining multiple of eight may go into a single bucket.
+
+The group \(\Z/8\times\F\) represents \eqref{eq:clock} including the gate. The bounded-group theorem \cite[Theorem~7.3]{cubic} bounds the sufficient number of ordinary arrows by \(\lceil\log_2 16\rceil=4\). To disprove one-arrow choice, fix a proposed list bound \(M\) and the target \(g(y)=y_1y_2\) with at least \(2M+5\) slots. It is a minor already by the identity
+\begin{equation}\label{eq:and}
+                  u+\phi(2u+a+4b)=ab\qquad(a,b,u\in\bits).
+\end{equation}
+Choose \(N\ge8M+7\) in the indicated progression. Send \(z\) and two unmarked ordinary inputs to an unmarked dummy \(u\). Give each marked ordinary input a different unmarked dummy and pad each of those buckets to eight with unmarked ordinary inputs. Give the live slots one and four ordinary inputs, and distribute the remaining multiple of eight into one bucket. Equation~\eqref{eq:and} gives exactly the fixed target \(g\). The arrow is injective on the source list and its image misses the target list.
+\end{proof}
+
+The classical presentation \(P_N=(e_2+z)+Le_4\), \(L=e_1\), makes a failure of the short-odd argument visible. The normalized complement derivatives of both nonlinears vanish. In the one-dimensional space \(\langle L\rangle\) the only odd covector has support \(N\). On its kernel the quadratic has polar rank \(N-1\), whereas eliminating the last ordinary bit there changes the quartic to \(e_4+e_3\) on \(N-1\) bits. Its correlation with every cubic tends uniformly to zero.
+
+In fact \((1,0,1,1)\) is a minimum classical profile, in the order quartics, cubics, quadratics, linears, at fixed caps admitting the displayed presentation and sufficiently large \(N\). On \(z=0,L=1\) the scalar is \(e_4\) plus a cubic in free coordinates, ruling out boundedly many cubic readings. Suppose one quartic and boundedly many linears sufficed. Every nonempty linear atom refined by \(L=0\) has nonconstant output by the quadratic rank bound. On a nonempty refinement by \(L=1\), constancy would contradict the small correlation with cubics on the free coordinates, by the linear-character expansion of the bounded-codimension flat indicator. Thus each original atom uses the quartic with coefficient one. This would give \(P_N=F'+g(W')\) with boundedly many linears. Differencing in one ordinary coordinate gives \(e_4(x_{\ne i})+e_1(x_{\ne i})\), now a cubic plus a function of boundedly many linears, again impossible. Finally, a decoder of just one quartic and one quadratic \(q\) must use their product to have degree five. It is constant on one fiber \(q=c\). Toggling \(z\) flips \(P_N\), so \(\Delta_{e_z}q=1\) on that fiber. If \(q\) has rank \(>2\) it takes both values on every hyperplane, forcing this affine difference to equal one everywhere. Translation in \(z\) then makes the opposite fiber constant at the opposite value, contradicting degree five. Rank at most two reduces to the excluded linear case. Classical functional rank and the essential-rank test of Theorem~\ref{th:lift} thus have different consequences here.
+
+\subsection{A high-rank perturbation}
+
+For comparison, adding a single sufficiently regular cubic \(C(x)\) to \(P_N\) restores symmetry at any fixed odd arity \(r\), for sufficiently large \(N\). Normalize \(C\) and put \(D=\partial C\), so \(D(o)=0,\ B_D(o,-)=0\). By Ramsey choose \(8(r-1)\) ordinary positions with common singleton reading \(a\) and common pair polar \(b\) of \(D\). Give \(e\) such positions to each of the first \(r-1\) buckets, and the remainder and \(z\) to the last. Choose \(e\le8\) odd with \(re\equiv N\bmod4\). All pair polars of \(D^\pi\) equal \(b\), also with the last bucket by \(B_D(o,-)=0\) and oddness of \(r\). The first singleton readings are \(w=ea+\binom e2b\), the last \(\binom{r-1}2 b\). Hence \(D^\pi\) is symmetric up to \(\eta y_r\), \(\eta=w+\binom{r-1}2b\). Replacing \(e\) by the other choice modulo eight leaves \(\eta\) fixed and toggles \((N-re)/4\bmod2\). Choose the two bits equal. The scalar table becomes
+\[
+  \phi(e|y|)+V(y),\qquad V=y_r+\eta p(y)y_r+C^\pi(y).
+\]
+The raw complement difference of \(V\) is symmetric, since \(\Delta_{\one}(p y_r)=p+y_r+1\). The change \(V+p\Delta_{\one}V\) is normalized and complement-invariant. The cubic lift implements it with the ordinary weights preserved and the gate fixed (reserve the gate outside all switches). Thus the whole table becomes symmetric. Lemma~\ref{lem:21} allows a sufficiently high ordinary cubic slice rank as the hypothesis.
+
+\Needspace{10\baselineskip}
+\begin{proposition}\label{prop:twenty}
+On disjoint populations let \(R_m=\sum_{i=1}^m u_i v_i\bmod4\), and let \(C_m,F_m\) be sums of \(m\) disjoint cubic and quartic monomials, respectively. For \(4\mid m\), \(m\ge4\), set
+\[
+            B=P_N+(a+b)\,[b_1(R_m)+C_m+F_m]
+\]
+with fresh gates \(a,b\) and \(N\equiv7\bmod8\). These pinned quintics miss width 20 and have readings of unbounded essential ranks at all three nonlinear levels. Their common minor closure defeats injective one-arrow choice and lies in a uniform \(\Dcal_{j+1}\) at width 20.
+\end{proposition}
+\begin{proof}
+The relevant binary tensors in orders \(s=2,3,4\) restrict on disjoint endpoint populations to diagonal tensors of length \(m\). Their phase means are \((1-2^{1-s})^m\), by averaging the last direction. Their analytic ranks tend to infinity, hence so do the partition ranks on these disjoint rectangles (analytic rank is bounded by partition rank, see \cite{mili}). Every off-diagonal completion agrees on the same rectangles. Pinning and degree follow from the disjoint scalar \(P_N\) and the degree bounds on the bracket.
+
+From a putative \((20,21)\)-symmetric minor, send four first-block and three second-block positions to each of five new slots. Send one remaining second-block position to each of six further slots. We can place both old gate images at the same new slot among the five, including when they lie in the same old block. If the new block weights are \(i,j\), the old weights are \(4i,3i+j\). The perturbation vanishes. The resulting \((5,6)\)-symmetric minor of \(P_N\) contradicts Proposition~\ref{prop:p}. This proves absence at width 20 without asserting it is the first missing width.
+
+For any proposed bound enlarge \(N,m\) and the arity of the AND target in \eqref{eq:and}. Use that construction on the clock population. Assign each extra marked input to a distinct unmarked dummy, keeping both new gates away from every other marked image. Copy the endpoint assignments of each touched matching edge on three fresh edges. Its total contribution vanishes modulo four. Copy each touched higher monomial once on a fresh monomial of its own order. Assign the remaining edges in groups of four and the remaining higher monomials in pairs with identical images. There are enough untouched terms once \(m\) is large relative to the list bound, and \(4\mid m\) provides the required divisibility. We obtain the AND target on an arrow injective on the marks and missing its list.
+
+The clock family has bounded \(2\)-group presentations and misses width 20, so the descent in Theorem~\ref{th:mixed} puts its closure in some uniform \(\Dcal_j\). In a minor of \(B\) mark the images of its two gates. On any avoiding realization both map to the free default. The perturbation disappears, and setting the default to an ordinary slot exhibits the result as a minor of \(P_N\). Increase the common budget to cover two positions. Every such minor of \(B\) is in \(\Dcal_{j+1}\), as asserted.
+\end{proof}
+\section{An anchor obstruction and transport in higher degree}\label{sec:boundary}
+
+At width two or three the only possible cubic coefficient of an anchored quadratic on the odd block is shared by every cyclic rotation. At width four the odd block has five positions. A particular gate can belong to some triples and be absent from others. The following example detects this difference on the actual two blocks as well.
+
+\Needspace{10\baselineskip}
+\begin{theorem}[The anchored matching]\label{th:wall}
+Take distinct ordinary positions \(1,a_1,b_1,\ldots,a_m,b_m\) and the reading
+\[
+             R_*(u,x)=u\tilde x_1+\sum_{i=1}^{m}\tilde x_{a_i}\tilde x_{b_i}
+                      \pmod4 ,
+\]
+with \(u\) a bit represented by \(0,1\). Its ordinary binary matrix has essential rank at least \(m\). After any ordinary coordinate substitution, no symmetric Boolean anchor \(u=t(y)\) satisfying \(t(\bar y)=1-t(y)\) makes this table symmetric on an odd number \(r\ge5\) of positions. For two blocks, the same obstruction holds for every block-symmetric complement-respecting anchor if the block receiving \(x_1\) has size \(m'\ge4\) and the other has size \(n'\ge2\).
+\end{theorem}
+\begin{proof}
+The rectangle between the two endpoint populations is \(I_m\) and has disjoint sides. The incidence matrix whose rows are the edges, including \(\{u,1\}\), realizes precisely this quadratic sum in the middle term of \eqref{eq:liftweight}. If slot \(g\) receives \(x_1\), the table is an ordinary integer quadratic plus \(t(y)y_g\). For the parity anchor, lift \(p(y)\equiv\sum_i y_i-2\sum_{i<j}y_i y_j\bmod4\). The coefficient on a triple is two precisely when the triple contains \(g\). An ordinary quadratic cannot repair these asymmetric coefficients.
+
+For a general symmetric anchor, interchange \(g\) and a different position in the same block. Evaluate at their two settings \(1,0\) and \(0,1\), fixing the remaining word \(w\). The ordinary quadratic contributes an affine difference in \(w\). Symmetry of the total table therefore makes \(t(1+|w|)\) affine modulo four. On a single block the linear coefficients must all be equal, by testing the singletons of \(w\). The anchor values on interior weights \(1,\ldots,r-1\) form an arithmetic progression modulo four contained in \(\{0,1\}\). Three consecutive terms force zero common difference. A constant on the interior contradicts the complement rule.
+
+In two blocks let \(s,h\) count the remaining ones in the block of \(g\) and the other block. Here \(t\) is a function of the two full weights. The same transposition gives
+\[
+              t(1+s,h)=c+ds+eh\bmod4,\qquad
+                   0\le s\le m'-2,\quad 0\le h\le n' .
+\]
+Separate symmetry equates the coefficients within each block. Each range includes three successive values, forcing \(d=e=0\). Complement sends the interior to itself and flips the required bit, which gives the contradiction. For \((k,k+1)\) with \(k\ge4\) either placement of \(g\) satisfies the size bounds.
+\end{proof}
+
+The complement condition on the anchor is essential. For instance, with \(4\mid m\), \(t=0\) and all matching endpoints in a single bucket give the zero table. The theorem tests precisely the anchors that preserve the complement identities in the lifting argument.
+
+The obstruction can occur with a scalar independent of the anchor and with all the joint rank thresholds large. Write \(R_0=R_*(0,x)\), take \(4\mid m\), and let \(F_0\) be a sum of \(m+1\) disjoint quartic monomials on fresh inputs. Set
+\[
+ F=F_0+ux_1(R_0\bmod2),\qquad
+ \lambda=x_1+\sum_i(x_{a_i}+x_{b_i})\quad\text{in }\F .
+\]
+Adding the bit \(ux_1\) to \(R_0\) changes its bit one by \(ux_1(R_0\bmod2)\). Hence \(\lambda(F+b_1(R_*))=\lambda(F_0+b_1(R_0))\) for both anchor values. This scalar is a pinned quintic. For \(F\) and its normalized complement derivative the fresh populations give disjoint diagonal restrictions in orders four and three of length \(m+1\). The second normalized complement derivative is zero. The ordinary weights in \(\lambda,D_{R_*}\) have only two types, both of unbounded multiplicity. High joint rank at each level is consistent with the failure in Theorem~\ref{th:wall}.
+
+The same carry is present in an actual missing-width operation \(f=x_1+(1+x_1)b_1(R_*)\). The scalar is anchor-independent because the gated term reads \(R_*\) only at \(x_1=0\). Its degree is five when \(m\ge2\), as seen by taking a product of two distinct matching edges and the gate. The nonzero polynomial \(1+f(\one+y)\) is divisible by \(y_1\). In every minor its counterpart is nonzero and divisible by the gate image. Symmetry on blocks of size at least six would force a whole block into each monomial. This excludes width six. To obtain ordinary one-arrow choice, mark all coordinates whose being one forces output one. Each divides the complemented polynomial, so there are at most five, and the image of any such coordinate still forces output one. The obstruction to joint probe symmetry thus coexists with a scalar list of size five.
+
+\subsection{Transport of the complement identity}
+
+The high-rank table lift of Theorem~\ref{th:lift} applies in every order. Transport between two presentations requires their equality as functions to survive substitution in a common factor. We record the part independent of degree, and the additional degree check for quartic slots.
+
+\begin{proposition}[Translation-commuting transport]\label{prop:shift}
+Suppose a common classical factor is onto its formal value space, with degree-preserving expressions for the original slots and their normalized derivatives in lower levels. Fix a reference factor and a pin-preserving linear map \(A\), as in Lemma~\ref{lem:transport}. Assume lower-level substitution \(\sigma\) commutes with \(\tau_o\), preserves both pin evaluations and agrees with the old readings on the fixed subspace of \(A\). For a private degree-\(s\) slot \(F\), if \(\deg\sigma(\partial F)\le s-1\), substitution extends to this slot while retaining these properties. The construction works for every \(s\).
+\end{proposition}
+\begin{proof}
+With \(\gamma(o)=1\) linear put
+\[
+          E=\sigma(\partial F)-(\partial F)\circ A,\qquad
+          F'=F\circ A+\gamma E .
+\]
+The complement invariance of \(\partial F\) is a formal identity by surjectivity. Thus \(\tau_o E=E\) and \(E(0)=E(o)=0\). The computation \(\partial(\gamma E)=E\) gives precisely the substituted derivative, with \(\deg F'\le s\). At a fixed point \(E\) vanishes. Reference generators whose lower rules are fixed retain their translations. The equality of the two old decoder expressions holds on the full formal value space, so the new evaluation still gives the same scalar. Iteration gives the asserted transport whenever the stated hypotheses hold at each level.
+\end{proof}
+
+For classical quartic slots these degree hypotheses can be supplied. Measure functional rank of a quartic by the number of cubic-or-lower readings needed for an arbitrary decoder. Eliminate a quartic combination of bounded functional rank using its lower readings, adjoining their normalized derivatives. Choose a joint threshold for every nonzero coefficient vector at the quartic level. If it passes, each quartic character has arbitrarily small one-point bias even after adding any lower-degree polynomial. Indeed bias implies bounded functional rank over the fixed prime field by \cite[Theorem~1.1]{bl}, and the added polynomial costs at most one lower reading. Regularize the lower cubics and quadratics in ordinary polar rank as in Lemma~\ref{lem:transport}. The descending counts give the same bounded-threshold and protected-reference construction with one more level. Every old quartic is a linear combination of surviving quartics plus a function of the lower readings. A degree check is necessary for that function. The degree-preserving argument used in \cite[Lemmas~4.16 and~4.17]{bl} assumes \(d<|\mathbb F|\) in its supporting lemma.
+
+Here the check uses unrestricted linear maps on a bounded test cube \(Y\). A sufficiently regular tuple of normalized generators of degrees one through three, with a basis of linears, realizes arbitrary normalized tables of its declared degrees on \(Y\) by one linear map \(B:Y\to X\). Indeed, average over the columns of a uniform \(B\). A nontrivial character on the product of the table spaces has a largest detected degree \(j\). A monomial written as a product of \(j\) coordinate functions of \(Y\) detects a nonzero coefficient vector at that degree, allowing repeated factors. Difference the phase \(j\) times by shifting the corresponding columns in independent \(X\)-directions. Slots above \(j\) contribute zero identically to this character. The result is the joint ordinary polar for that vector, including when a column was used more than once. Repeated Cauchy--Schwarz and the ordinary rank tests give small bias, or zero bias for an independent linear character. Fourier inversion gives the prescribed tables. This use of an unrestricted linear map is solely a test of polynomial degree.
+
+Allocate fresh disjoint variables for one monomial of the declared degree of each lower generator. Under the map just constructed, distinct squarefree decoder monomials become distinct monomials of their full weighted degrees. A lower expression representing a polynomial of degree \(\le4\) must therefore have weighted degree at most four. Apply this also to the expressions for derivatives with their actual degree bounds. The initial and common regularizations may demand the necessary finite table thresholds at their final sizes. This proves the degree-preserving common-factor assertion through classical quartic readings in characteristic two.
+
+For a cyclic slot the raw additive difference \(D_oF=\tau_oF-F\) satisfies \(\tau_oD_oF=-D_oF\). With a well-defined substitution respecting the value groups let \(E=\sigma(D_oF)-(D_oF)\circ A\). Then \(\tau_oE=-E\), and \(H=-\tilde\gamma E\) satisfies \(D_oH=E\) and vanishes at the pins. If \(E\) has additive degree at most \(s-1\), \(H\) has degree at most \(s\). In coordinates \(x=v+to,\ v\in\ker\gamma\), an \(o\)-difference gives \(E\), and differences purely in \(\ker\gamma\) act on the slices \(0,-E|_{\gamma=1}\). These directions suffice by \(D_{a+b}=D_a+D_b+D_aD_b\). Thus \(F\circ A+H\) solves the translation equation. Further relations among cyclic readings, such as \(2F=G\), still require preservation by the chosen common factor.
+
+\paragraph{Open questions.}
+For degree five with both widths two and three present and a larger width missing, the outstanding problem is to control a scalar decoder in the presence of an anchored mod-four quadratic. Theorem~\ref{th:wall} excludes one route through simultaneous symmetry. It leaves open the existence of bounded layered lists for the scalar. In fixed degrees \(d\ge6\), Theorem~\ref{th:lift} still treats the high-essential-rank case. A suitable classification of the complementary readings, together with minor-compatible coordinate choices, remains to be found. The unrestricted finite Boolean decision dichotomy remains open.
+
+\paragraph{Finite verification.}
+The accompanying Python program checks finite identities and the stated small tables by exact arithmetic. It enumerates the 10,795 binary two-planes in the eight-variable example, all 128 normalized cubic changes on four slots, the 40 five-slot candidates, and the nine-slot bucket obstructions. It checks the clock minors, ternary averaging, integral carries, anchor transpositions and the projection from two blocks of sizes 20 and 21. The latter check treats all ordered gate placements and evaluates the 11-bit table on representatives of every placement type. The rank estimates, uniform bounds, representation theorems and complexity transfers are analytic proofs. The finite computations illustrate or exhaust the indicated finite steps.
+
+\Needspace{5\baselineskip}
+\paragraph{Author contributions and use of AI.}
+Qian Peng and Peiwei Wu conceived the research program, posed the higher-degree Boolean PCSP classification problems, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{bk}
+D. Banakh and M. Kozik.
+Injective hardness condition for PCSPs.
+In \emph{39th Annual ACM/IEEE Symposium on Logic in Computer Science}, article~8, pp.~1--10, 2024.
+\href{https://doi.org/10.1145/3661814.3662072}{doi:10.1145/3661814.3662072}.
+Numbering in \href{https://arxiv.org/abs/2405.10774}{arXiv:2405.10774}.
+
+\bibitem{barto}
+L. Barto and M. Kozik.
+Combinatorial gap theorem and reductions between promise CSPs.
+In \emph{Proceedings of the 2022 Annual ACM--SIAM Symposium on Discrete Algorithms}, pp.~1204--1220, 2022.
+\href{https://doi.org/10.1137/1.9781611977073.50}{doi:10.1137/1.9781611977073.50}.
+\href{https://arxiv.org/abs/2107.09423}{arXiv:2107.09423}.
+
+\bibitem{bl}
+A. Bhowmick and S. Lovett.
+Bias vs structure of polynomials in large fields, and applications in information theory.
+\emph{IEEE Trans. Inform. Theory} 69(2), 963--977, 2023.
+\href{https://doi.org/10.1109/TIT.2022.3214372}{doi:10.1109/TIT.2022.3214372}.
+Numbering in \href{https://arxiv.org/abs/1506.02047v2}{arXiv:1506.02047v2}.
+
+\bibitem{bgkr}
+J. Brakensiek, V. Guruswami, M. Kozik and X. Ren.
+Approximate coloring is a promise CSP.
+Hexagon preprint, 2026. \href{https://hexagonmath.org/2611.01095v1}{hexagon:2611.01095v1}.
+
+\bibitem{bgwz}
+J. Brakensiek, V. Guruswami, M. Wrochna and S. Živný.
+The power of the combined basic linear programming and affine relaxation for promise constraint satisfaction problems.
+\emph{SIAM J. Comput.} 49(6), 1232--1248, 2020.
+\href{https://doi.org/10.1137/20M1312745}{doi:10.1137/20M1312745}.
+
+\bibitem{gt}
+B. Green and T. Tao.
+The distribution of polynomials over finite fields, with applications to the Gowers norms.
+\emph{Contrib. Discrete Math.} 4(2), 1--36, 2009.
+\href{https://cdm.ucalgary.ca/article/view/62086}{Journal article}.
+
+\bibitem{karam}
+T. Karam. High-rank subtensors of high-rank tensors.
+\emph{Adv. Combin.} 2026:10, 70 pp., 2026.
+\href{https://doi.org/10.19086/aic/2026.10}{doi:10.19086/aic/2026.10}.
+\href{https://arxiv.org/abs/2207.08030v3}{arXiv:2207.08030v3}.
+
+\bibitem{mili}
+L. Milićević. Polynomial bound for partition rank in terms of analytic rank.
+\emph{Geom. Funct. Anal.} 29(5), 1503--1530, 2019.
+\href{https://doi.org/10.1007/s00039-019-00505-4}{doi:10.1007/s00039-019-00505-4}.
+Theorem numbering follows the \href{https://arxiv.org/abs/1902.09830v2}{preprint version}.
+
+\bibitem{cubic}
+Q. Peng and P. Wu. Basic SDP and the cubic dichotomy for Boolean promise CSPs.
+Preprint, 2026.
+\href{https://github.com/zxcipo753/boolean-pcsp-sdp-cubic/releases/tag/v1.0.0}{Version 1.0.0}.
+
+\bibitem{census}
+Q. Peng and P. Wu. Quaternary Boolean promise constraints and outer-layer extensions of NAE.
+Preprint, 2026.
+\href{https://github.com/zxcipo753/quaternary-boolean-pcsp-dichotomy/releases/tag/v1.0.1}{Version 1.0.1}.
+\href{https://doi.org/10.5281/zenodo.24966614}{doi:10.5281/zenodo.24966614}.
+
+\bibitem{tz}
+T. Tao and T. Ziegler. The inverse conjecture for the Gowers norm over finite fields in low characteristic.
+\emph{Ann. Comb.} 16(1), 121--188, 2012.
+\href{https://doi.org/10.1007/s00026-011-0124-3}{doi:10.1007/s00026-011-0124-3}.
+\end{thebibliography}
+\end{document}

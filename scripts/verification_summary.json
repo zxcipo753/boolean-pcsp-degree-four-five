@@ -1,0 +1,309 @@
+{
+  "all_passed": true,
+  "group_count": 17,
+  "groups": {
+    "anchors": {
+      "checks": 3157,
+      "passed": true,
+      "predicates": {
+        "anchor triple coefficients": 45,
+        "anchor-independent gated scalar": 1024,
+        "anchor-independent quartic correction": 1024,
+        "cyclic ternary average cancels the cubic coefficient": 8,
+        "disjoint even vectors": 1,
+        "full alternating rank in even dimension": 1,
+        "hidden gate in two readings": 1024,
+        "odd symmetric anchor obstruction": 24,
+        "two-block compatible affine grids": 6
+      },
+      "results": {
+        "compatible_affine_grids": {
+          "3,4": 2,
+          "4,2": 0,
+          "4,5": 0,
+          "5,4": 0,
+          "5,6": 0,
+          "6,5": 0
+        }
+      }
+    },
+    "common_factor_substitution": {
+      "checks": 449,
+      "passed": true,
+      "predicates": {
+        "cubic correction is genuinely nonzero": 1,
+        "fixed reference derivative": 128,
+        "pointwise rank-witness preservation": 64,
+        "private cubic derivative after substitution": 128,
+        "second decoder gives fixed reference operation": 128
+      },
+      "results": {}
+    },
+    "coordinate_transport": {
+      "checks": 2764,
+      "passed": true,
+      "predicates": {
+        "actual list overlap": 486,
+        "odd mark meets transported target vector": 486,
+        "quadratic Ramsey reflection at the slack bucket": 1792
+      },
+      "results": {}
+    },
+    "cubic_collisions": {
+      "checks": 1454,
+      "passed": true,
+      "predicates": {
+        "derivative exactly B": 256,
+        "hidden singleton": 256,
+        "low quadratic parity minor": 168,
+        "mixed quartic pins": 1,
+        "no simultaneous symmetry": 768,
+        "one triple has phase mean 11/32": 1,
+        "rooted scalar parity fails": 1,
+        "scalar collision has exact degree four": 1,
+        "single triple vs every quadratic": 1,
+        "valid parity history": 1
+      },
+      "results": {
+        "binary_matrices": 512,
+        "invertible_binary_matrices": 168,
+        "lower_extensions": 16,
+        "scalar_extensions": 0
+      }
+    },
+    "five_slot_clock": {
+      "checks": 44,
+      "passed": true,
+      "predicates": {
+        "AND minor including its dummy": 8,
+        "five-slot table": 1,
+        "outside five-position multisets": 3,
+        "outside residue set": 3,
+        "quintic residues": 1,
+        "smaller width layers": 28
+      },
+      "results": {
+        "candidate_multisets": 40,
+        "outside_residues": {
+          "2": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "5": [
+            0,
+            1,
+            2
+          ],
+          "6": [
+            0,
+            1,
+            4,
+            5
+          ]
+        },
+        "surviving_companions": {
+          "2": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "5": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "6": [
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        }
+      }
+    },
+    "gate_and_repair": {
+      "checks": 2453,
+      "passed": true,
+      "predicates": {
+        "a block move can remove the gate": 1940,
+        "affine slice retains the independent triples": 512,
+        "independent triples after repair": 1
+      },
+      "results": {}
+    },
+    "integer_carry": {
+      "checks": 4161,
+      "passed": true,
+      "predicates": {
+        "all four-position integer carry identities": 4096,
+        "integer overlap subtraction": 32,
+        "mod-eight coefficient carries": 32,
+        "overlap between symplectic pairs": 1
+      },
+      "results": {}
+    },
+    "minimum_spaces": {
+      "checks": 3595,
+      "passed": true,
+      "predicates": {
+        "active quadratic rank": 1,
+        "all alternative decoders": 1792,
+        "alternative diagonal polar": 1792,
+        "distinct spaces on the nonminimum level": 1,
+        "gated e3 degree and pins": 1,
+        "rank on alternative kernel": 7,
+        "unique minimum plane": 1
+      },
+      "results": {
+        "minimum_planes": 1,
+        "other_spaces": 7,
+        "planes": 10795
+      }
+    },
+    "minor_table_lifting": {
+      "checks": 2225,
+      "passed": true,
+      "predicates": {
+        "all invariant normalized cubic changes in four slots": 1,
+        "character on disjoint switches": 40,
+        "one literal coordinate map realizes the change": 2048,
+        "pin and complement compatibility": 128,
+        "symmetric lift with prescribed quadratic derivative": 8
+      },
+      "results": {
+        "distinct_changes": 128
+      }
+    },
+    "mixed_cubic_clock": {
+      "checks": 1356,
+      "passed": true,
+      "predicates": {
+        "mixed complement difference": 672,
+        "mixed cubic carry bit": 672,
+        "one compatible odd bucket size": 12
+      },
+      "results": {}
+    },
+    "quartic_probe_obstruction": {
+      "checks": 1398,
+      "passed": true,
+      "predicates": {
+        "e4 complement derivative": 3,
+        "forbidden mixed quadruple": 1,
+        "no bucket parity pattern realizes the prescribed table": 512,
+        "prescribed complement data": 1,
+        "quartic coefficient of an actual minor": 256,
+        "three-pairing fourth derivative": 625
+      },
+      "results": {}
+    },
+    "quartic_single_arrow": {
+      "checks": 192,
+      "passed": true,
+      "predicates": {
+        "unmarked singleton gives projection": 192
+      },
+      "results": {
+        "population_sizes": [
+          8,
+          16,
+          24
+        ]
+      }
+    },
+    "rank_witness_and_linear_changes": {
+      "checks": 1034,
+      "passed": true,
+      "predicates": {
+        "actual restricted rank is preserved": 2,
+        "all odd covectors far from even intersection": 1,
+        "collapse onto odd intersection": 1,
+        "fixed rank witnesses": 2,
+        "prescribed dual map": 1024,
+        "witness in new kernel": 2,
+        "witness in old kernel": 2
+      },
+      "results": {}
+    },
+    "repeated_index_tensor": {
+      "checks": 13915,
+      "passed": true,
+      "predicates": {
+        "E(x,x,z) is the associated bilinear form": 64,
+        "cyclic completion is symmetric": 27,
+        "diagonal tensor decomposition": 13824
+      },
+      "results": {}
+    },
+    "symmetric_quartic_target": {
+      "checks": 1027,
+      "passed": true,
+      "predicates": {
+        "pair-compatible buckets violate total": 1,
+        "quartic coefficients force nine odd buckets": 512,
+        "singleton values restrict each bucket": 1,
+        "symmetric target complement": 512,
+        "unique pair-compatible multiset": 1
+      },
+      "results": {
+        "four_sets": 126,
+        "pair_survivors": 1,
+        "parity_patterns": 512,
+        "singleton_compatible_vectors": 512
+      }
+    },
+    "three_slot_clock": {
+      "checks": 684,
+      "passed": true,
+      "predicates": {
+        "AND and OR clocks on common rows": 8,
+        "OR minor": 8,
+        "eight ordinary classes and at most one gate class": 1,
+        "equal ordinary types are interchangeable": 512,
+        "interchangeable triple excluded": 16,
+        "nine actual interchangeability classes": 136,
+        "realizable seventeen-position minor": 1,
+        "ternary clock residues": 1,
+        "ternary signatures": 1
+      },
+      "results": {
+        "attained_classes": 9,
+        "class_upper_bound": 9,
+        "fully_interchangeable_gate_triples": 0,
+        "gate_class_upper_bound": 2,
+        "gate_triples": 512,
+        "one_arrow_list_bound": 18,
+        "singleton_compatible_triples": 16
+      }
+    },
+    "twenty_block_projection": {
+      "checks": 27938,
+      "passed": true,
+      "predicates": {
+        "gate images coincide": 1681,
+        "mixed quintic projects to the pure clock": 12288,
+        "projected block weights": 12288,
+        "two original block multiplicities": 1681
+      },
+      "results": {
+        "new_words_per_representative": 2048,
+        "ordered_gate_placements": 1681,
+        "placement_representatives": 6
+      }
+    }
+  },
+  "results_sha256": "6759cf301b090ea619017bc4e5d7da6317d0e7925acfa5474070ed9fc166132e",
+  "schema_version": 1,
+  "total_checks": 67846,
+  "verifier_sha256": "8602032ed9872d59f40ce89f0ed9213348867e8967dfad9a9f7f49789ef7db68"
+}
