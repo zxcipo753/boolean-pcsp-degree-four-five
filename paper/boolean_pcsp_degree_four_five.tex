@@ -48,7 +48,7 @@
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}\\[-1pt]
 {\small\href{https://orcid.org/0009-0009-2486-2485}{ORCID 0009-0009-2486-2485}}
 \and Peiwei Wu\\[-1pt]{\small\href{https://orcid.org/0009-0008-3096-1669}{ORCID 0009-0008-3096-1669}}}
-\date{December 9, 2026}
+\date{December 10, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -675,12 +675,14 @@ For a cyclic slot the raw additive difference \(D_oF=\tau_oF-F\) satisfies \(\ta
 \paragraph{Open questions.}
 For degree five with both widths two and three present and a larger width missing, the outstanding problem is to control a scalar decoder in the presence of an anchored mod-four quadratic. Theorem~\ref{th:wall} excludes one route through simultaneous symmetry. It leaves open the existence of bounded layered lists for the scalar. In fixed degrees \(d\ge6\), Theorem~\ref{th:lift} still treats the high-essential-rank case. A suitable classification of the complementary readings, together with minor-compatible coordinate choices, remains to be found. The unrestricted finite Boolean decision dichotomy remains open.
 
-\paragraph{Finite verification.}
-The accompanying Python program checks finite identities and the stated small tables by exact arithmetic. It enumerates the 10,795 binary two-planes in the eight-variable example, all 128 normalized cubic changes on four slots, the 40 five-slot candidates, and the nine-slot bucket obstructions. It checks the clock minors, ternary averaging, integral carries, anchor transpositions and the projection from two blocks of sizes 20 and 21. The latter check treats all ordered gate placements and evaluates the 11-bit table on representatives of every placement type. The rank estimates, uniform bounds, representation theorems and complexity transfers are analytic proofs. The finite computations illustrate or exhaust the indicated finite steps.
+\paragraph{Finite verification and Lean 4 formalization.}
+The accompanying Python program checks finite identities and small tables by exact arithmetic, including the 10,795 binary two-planes, 128 four-slot cubic changes, 40 five-slot candidates, nine-slot bucket obstructions, clock minors, ternary averaging, carries, anchor transpositions, and the $(20,21)$-block projection across all gate placements.
+
+All numbered theorems, propositions, lemmas and corollaries are formally verified in Lean~4 (\texttt{v4.35.0} with Mathlib; 37 files, 34,546 lines) in \texttt{lean/}, with zero \texttt{sorry}, custom axioms or \texttt{native\_decide}. Every exported theorem depends only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and passes \texttt{leanchecker} (standard, paranoid, \texttt{--fresh}) and the independent Rust kernel \texttt{nanoda\_bin} (41,863 declarations). Theorems~\ref{th:quartic} and~\ref{th:wall}, Propositions~\ref{prop:quartic-arrow}, \ref{prop:q}, \ref{prop:p}, \ref{prop:twenty} and~\ref{prop:shift}, Lemmas~\ref{lem:21}, \ref{lem:transport}, \ref{lem:carry} and~\ref{lem:avoid}, the order-two cases of Theorem~\ref{th:lift} and Lemma~\ref{lem:mixedlift}, \cite[Theorem~5.1]{cubic}, order-three qualitative analytic-to-slice rank, and the subspace witness lemma are proved unconditionally in Lean; higher-order lifting and layered-choice theorems take the qualitative disjoint-subtensor analytic-rank statement of \cite[Theorems~1.4 and~1.7]{karam} and \cite[Theorem~3]{mili} in orders three and four as an explicit \texttt{Prop} hypothesis, and Corollary~\ref{cor:decision} takes the complexity transfer interfaces of \cite{bgwz,bk} as explicit hypotheses.
 
 \Needspace{5\baselineskip}
 \paragraph{Author contributions and use of AI.}
-Qian Peng and Peiwei Wu conceived the research program, posed the higher-degree Boolean PCSP classification problems, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, posed the higher-degree Boolean PCSP classification problems, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
 
 \begin{thebibliography}{10}
 \raggedright

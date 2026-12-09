@@ -9,3 +9,5 @@ __pycache__/
 *.toc
 *.xdv
 *.synctex.gz
+.lake/
+lean/.lake/

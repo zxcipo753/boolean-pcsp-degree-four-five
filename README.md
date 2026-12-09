@@ -1,7 +1,7 @@
 # Boolean promise CSPs in degrees four and five
 
 *Tensor lifting and layered hardness*  
-Qian Peng and Peiwei Wu · 9 December 2026 · v1.0.0
+Qian Peng and Peiwei Wu · 10 December 2026 · v2.0.0
 
 For finite Boolean promise templates whose polymorphisms have algebraic degree at most four, the combined basic linear and affine integer relaxations decide the problem exactly when every two-block width occurs. One missing width gives decision NP-hardness. The proof assigns bounded coordinate lists with an overlapping adjacent pair on every sufficiently long ordinary minor chain. A degree-four example rules out a universal overlap guarantee on individual arrows.
 
@@ -15,17 +15,27 @@ For finite Boolean promise templates whose polymorphisms have algebraic degree a
 
 The paper also gives simultaneous lifting at high essential rank in every tensor order, states the hypotheses for translation-commuting transport, and constructs a mixed quintic with unbounded essential ranks that misses width 20. General degree five at larger missing widths, fixed degrees six and above, and unrestricted finite Boolean templates remain open.
 
-## Manuscript and computations
+## Manuscript, Python checks, and Lean 4 formalization
 
-The manuscript is **boolean_pcsp_degree_four_five.pdf**, with source **boolean_pcsp_degree_four_five.tex**. Both are in `paper/` in the source tree. The program and its deterministic JSON report are in `scripts/`. In the loose release assets these four files are side by side. The tar and ZIP distributions preserve the source tree.
+The manuscript is **boolean_pcsp_degree_four_five.pdf**, with source **boolean_pcsp_degree_four_five.tex**. Both are in `paper/` in the source tree. The Python finite verifier and its deterministic JSON report are in `scripts/`. The complete Lean 4 formalization (`leanprover/lean4:v4.35.0` with Mathlib; 37 files, 34,546 lines) is in `lean/`. In the loose release assets, the manuscript, TeX source, Python verifier, summary JSON, and metadata files are side by side; the tar and ZIP distributions preserve the full source tree including `lean/`.
 
-From the source root, run the finite checks with Python 3.8 or later. The program uses the standard library.
+From the source root, run the finite checks with Python 3.8 or later (standard library only):
 
 ```sh
 python3 scripts/verify_degree_four_five.py
 ```
 
-The default output is `verification_summary.json` beside the program. Use `--json-out PATH` to choose another destination. For loose assets use `python3 verify_degree_four_five.py`. The report records a count for each named predicate, finite enumeration results, pass flags, and SHA-256 digests of the verifier and its canonical results. The finite checks cover explicit tables and algebraic identities. The statements uniform in arity and the complexity consequences are proved in the manuscript.
+The default output is `verification_summary.json` beside the program. Use `--json-out PATH` to choose another destination. For loose assets use `python3 verify_degree_four_five.py`.
+
+To build and independently replay the Lean 4 formalization (`lake --wfail build`, `#print axioms`, `leanexport`, `leanchecker`, `leanchecker-paranoid`, `leanchecker --fresh`, and `nanoda_bin`):
+
+```sh
+cd lean
+lake --wfail build PCSP45 PCSP45.MainTheorem
+python3 check_lean.py --fresh
+```
+
+All 19 top-level specification gates discharge strictly within `[propext, Classical.choice, Quot.sound]` with zero proof gaps, zero custom axioms, and zero native-evaluation escapes (41,863 declarations checked by `nanoda_bin`). Thirteen results — including Theorem 5.1, Theorem 8.1, Propositions 2.1, 7.1, 7.2, 7.3, and 8.2, Lemmas 3.1, 4.2, 5.2, and 6.1, and the order-two cases of Theorem 3.2 and Lemma 6.2 — are proved unconditionally; higher-order lifting and layered-choice theorems take the qualitative Karam–Milićević disjoint-subtensor analytic-rank property in orders three and four as an explicit `Prop` hypothesis, and the decision dichotomy Corollary 1.3 takes the standard BLP+AIP and Banakh–Kozik complexity transfers as explicit `Prop` hypotheses. See `lean/README.md` for the full module map.
 
 Build the PDF from the source root with Tectonic. The figure and bibliography are included in the TeX file.
 
@@ -43,6 +53,6 @@ For the separate classification by relation arity, see *Quaternary Boolean promi
 
 ## Citation and license
 
-Qian Peng (corresponding author, qianpeng@student.unimelb.edu.au) and Peiwei Wu. *Boolean promise CSPs in degrees four and five: tensor lifting and layered hardness*. 9 December 2026. Mathematics Subject Classification (2020) 68Q17, 15A69. [Qian Peng’s ORCID](https://orcid.org/0009-0009-2486-2485) · [Peiwei Wu’s ORCID](https://orcid.org/0009-0008-3096-1669)
+Qian Peng (corresponding author, qianpeng@student.unimelb.edu.au) and Peiwei Wu. *Boolean promise CSPs in degrees four and five: tensor lifting and layered hardness*. 10 December 2026. Mathematics Subject Classification (2020) 68Q17, 15A69. [Qian Peng’s ORCID](https://orcid.org/0009-0009-2486-2485) · [Peiwei Wu’s ORCID](https://orcid.org/0009-0008-3096-1669)
 
-The manuscript, figure, documentation and verification summary use CC BY 4.0. The Python verifier uses the MIT License. [Citation metadata](CITATION.cff) · [License](LICENSE)
+The manuscript, figure, documentation and verification summary use CC BY 4.0. The Python verifier and Lean 4 formalization use the MIT License. [Citation metadata](CITATION.cff) · [License](LICENSE)
