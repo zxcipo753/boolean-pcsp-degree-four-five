@@ -45,14 +45,13 @@
 \renewcommand{\headrulewidth}{0.3pt}
 \title{Boolean promise CSPs in degrees four and five\\[3pt]
 \large Tensor lifting and layered hardness}
-\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}\\[-1pt]
-{\small\href{https://orcid.org/0009-0009-2486-2485}{ORCID 0009-0009-2486-2485}}
-\and Peiwei Wu\\[-1pt]{\small\href{https://orcid.org/0009-0008-3096-1669}{ORCID 0009-0008-3096-1669}}}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}
+\and Peiwei Wu}
 \date{December 10, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove a decision dichotomy for finite Boolean promise templates whose polymorphisms have algebraic degree at most four. The combined linear and affine integer relaxation decides the problem exactly when all two-block widths occur. One missing width gives NP-hardness through bounded coordinate lists on ordinary minor chains. The same dichotomy holds for boundedly many classical cubic readings, even together with weights in a bounded abelian \(2\)-group. In degree five we prove hardness at missing width two or three. The proof identifies the divided square in a Boolean quartic of bounded essential partition rank and symmetrizes its mod-four carry on three inputs. Two explicit quintics distinguish overlap on one arrow from overlap on a bounded chain. At every larger width, a matching coupled to a complement-respecting anchor obstructs simultaneous symmetry of the readings. The general degree-five dichotomy remains open.
+We prove a decision dichotomy for finite Boolean promise templates whose polymorphisms have algebraic degree at most four. The combined linear and affine integer relaxation decides the problem when polymorphisms symmetric on blocks of sizes \(k,k+1\) exist for every \(k\). A missing width gives NP-hardness. The proof assigns bounded lists of coordinates so that some adjacent pair overlaps along every sufficiently long chain of minors. The same conclusion holds for functions of boundedly many classical cubic readings and a weighted sum in an abelian \(2\)-group of bounded order. In degree five we obtain adjacent overlap at missing widths two and three, giving hardness at width three even without folding. A structure theorem for Boolean quartics isolates a divided square and its mod-four carry. On three inputs, cyclic averaging gives the symmetric target for the mixed lift once the lower tables are symmetric. An anchored matching explains why simultaneous symmetry of these readings can fail at larger widths. The general degree-five dichotomy remains open.
 \end{abstract}
 \begin{center}\small
 \emph{2020 Mathematics Subject Classification.} 68Q17, 15A69.
@@ -62,7 +61,7 @@ We prove a decision dichotomy for finite Boolean promise templates whose polymor
 
 A finite Boolean promise template specifies a strict and a weak version of each constraint. On the promise that all strict constraints can be met or that even the weak constraints cannot be met, the decision problem asks which case holds. An \(n\)-ary polymorphism combines \(n\) strict solutions coordinatewise into a weak solution. Its inputs may be permuted, identified or supplemented by unused variables. These substitutions are called minors. They preserve the polymorphism property and give an algebraic way to study decision hardness.
 
-One test has both an algorithmic interpretation and a simple description in terms of minors. A template has \emph{width \(k\)} if it admits an operation on \(2k+1\) inputs invariant under permutations within two blocks of sizes \(k,k+1\). Brakensiek, Guruswami, Wrochna and Živný proved that the combined basic linear programming and affine integer relaxation, denoted \(\BA\), decides a template precisely when every width occurs \cite[Theorem~5.1]{bgwz}. The converse complexity question asks whether one missing width already forces NP-hardness. The unate case follows from directional certificates \cite[Theorem~2.6]{bgkr}. Classification by relation arity gives different results, including the quaternary census of \cite{census}. Here the parameter is the degree of the unique squarefree polynomial over \(\F\) of each polymorphism, uniformly in its arity.
+One test has both an algorithmic interpretation and a simple description in terms of minors. A template has \emph{width \(k\)} if it admits an operation on \(2k+1\) inputs invariant under permutations within two blocks of sizes \(k,k+1\). Brakensiek, Guruswami, Wrochna and Živný proved that the combined basic linear programming and affine integer relaxation, denoted \(\BA\), decides a template precisely when every width occurs \cite[Theorem~5.1]{bgwz}. The converse complexity question asks whether one missing width already forces NP-hardness. The unate case follows from directional certificates \cite[Theorem~2.6 and Proposition~2.7]{bgkr}. Other classifications impose symmetry on the relations \cite{fkos} or bound their arity \cite{census}. We bound the degree of the unique squarefree polynomial over \(\F\) representing each polymorphism, uniformly in its arity. Banakh and Michno \cite[Theorem~4.1]{bm} study a different degree parameter, the degree of a real polynomial threshold representation. For example, parity has degree one over \(\F\) in every arity.
 
 The cubic decision dichotomy and a reduction in degree were proved in \cite[Theorems~1.2 and~5.1]{cubic}. At a missing width, a degree-four operation is a Boolean function of boundedly many cubics. A cubic derivative, however, can equal an already specified quadratic. Once a first block has been chosen, the remaining coordinates may be unable to realize even a consistent-looking parity extension. We therefore vary a whole coordinate substitution at once. The ranks of the cubic polars control which changes can be made while retaining every lower reading at every target input.
 
@@ -108,7 +107,7 @@ General degree \(5\) & \(k\ge4\) & Joint symmetry of carry tables can fail. Scal
 
 \section{Minors, choice and complementary witnesses}\label{sec:minor}
 
-Write \(X=\F^n\) and \(o=\one_n\), using the dimension of the argument when a map changes arity. For a map \(\pi:[n]\to[p]\), put \(J_\pi y=(y_{\pi(i)})_{i=1}^n\) and \(f^\pi=f\circ J_\pi\). Empty fibers are permitted and \(J_\pi\one_p=o\). A \emph{minion} is an arity-indexed family closed under all such maps. Write \(\Pol(\Gamma)\) for the minion of homomorphisms \(\mathbf A^n\to\mathbf B\) for the template \(\Gamma=(\mathbf A,\mathbf B)\). Its decision problem distinguishes \(\mathbf I\to\mathbf A\) from \(\mathbf I\nrightarrow\mathbf B\). Width one always occurs, by a unary homomorphism on the singleton block.
+Write \(X=\F^n\) and \(o=\one_n\), using the dimension of the argument when a map changes arity. For a map \(\pi:[n]\to[p]\), put \(J_\pi y=(y_{\pi(i)})_{i=1}^n\) and \(f^\pi=f\circ J_\pi\). Empty fibers are permitted and \(J_\pi\one_p=o\). A \emph{minion} is a family of operations of positive arity closed under all such maps to positive arities. For a finite promise template \(\Gamma=(\mathbf A,\mathbf B)\) there is a homomorphism \(\mathbf A\to\mathbf B\). Write \(\Pol(\Gamma)\) for the minion of homomorphisms \(\mathbf A^n\to\mathbf B\). Its decision problem distinguishes \(\mathbf I\to\mathbf A\) from \(\mathbf I\nrightarrow\mathbf B\). Width one always occurs, by a unary homomorphism on the singleton block.
 
 Fix a missing \(k\) throughout a hard-side argument. Every operation then lacks a width-\(k\) minor. The odd member \(r\) of \(\{k,k+1\}\) is at least three. A symmetric minor on \(r\) inputs would supply the missing width by ignoring the other block. In particular the \(r\)-ary parity is excluded. A constant unary diagonal would supply all widths. Every diagonal is therefore the identity or its negation, and the transformation
 \[
@@ -141,7 +140,7 @@ It is multilinear, symmetric and alternating for \(s\ge2\). We normalize polynom
 
 For an order-\(s\) tensor \(T\), a partition-rank-one term is the product of two multilinear forms on the two parts of a nontrivial bipartition of its modes. The minimum number of terms is \(\pr(T)\). In order three it equals slice rank, written \(\sr(T)\). Essential partition rank \(\epr(T)\) minimizes partition rank over all arrays agreeing with \(T\) at pairwise distinct coordinate indices. The completion can be nonsymmetric. The choice of coordinate basis matters because it records which supports a minor can assign independently.
 
-We use Karam's Definitions~1.2 and~1.5 for these ranks \cite{karam}. Lemma~1.6 there bounds the maximum rank on a product of disjoint index sets by essential rank. Theorem~1.7 gives a converse up to a function and Theorem~1.4 finds a bounded-size subtensor of any specified rank given sufficiently large ordinary rank. For a multilinear form over \(\F\) set \(\ar(T)=-\log_2\E(-1)^T\), with independent uniform arguments. Milićević's Theorem~3 \cite{mili} gives \(\pr(T)\le C_s(\ar(T)^{D_s}+1)\) over any finite field, with the field size used as logarithm base. In particular, given \(A\), high essential rank supplies \(s\) pairwise disjoint coordinate sets, of bounded size each, on whose spans \(\ar(T)>A\). First request ordinary rank above the polynomial bound, then apply Karam~1.7 with the threshold for~1.4, and shrink inside the disjoint sets. Deleting \(c\) coordinates costs at most \(sc\) in essential rank. Extend a completion on the remaining coordinates, then group the missing entries by the first deleted index and its mode.
+We use Karam's Definitions~1.2 and~1.5 for these ranks \cite{karam}. Lemma~1.6 there bounds the maximum rank on a product of disjoint index sets by essential rank. Theorem~1.7 gives a converse up to a function and Theorem~1.4 finds a bounded-size subtensor of any specified rank given sufficiently large ordinary rank. For a multilinear form over \(\F\) set \(\ar(T)=-\log_2\E(-1)^T\), with independent uniform arguments. Milićević's Theorem~3 \cite{mili} gives \(\pr(T)\le C_s(\ar(T)^{D_s}+1)\) over any finite field, with the field size used as logarithm base. Janzer independently obtained a polynomial bound for fixed order and field \cite{janzer}. In particular, given \(A\), high essential rank supplies \(s\) pairwise disjoint coordinate sets, of bounded size each, on whose spans \(\ar(T)>A\). First request ordinary rank above the polynomial bound, then apply Karam~1.7 with the threshold for~1.4, and shrink inside the disjoint sets. Deleting \(c\) coordinates costs at most \(sc\) in essential rank. Extend a completion on the remaining coordinates, then group the missing entries by the first deleted index and its mode.
 
 \begin{lemma}[Alternating cubic polars]\label{lem:21}
 For a symmetric alternating trilinear form over \(\F\), \(\sr(T)\le21\epr(T)\).
@@ -156,7 +155,7 @@ The identity follows on basis triples, including all-equal triples where the ent
 \end{proof}
 
 \begin{theorem}[Simultaneous lifting in every order]\label{th:lift}
-Fix \(s\ge2\), a target arity \(p\), \(a\) classical lower readings \(F_i\) of degree \(<s\), and \(t\) normalized readings \(V_h\) of degree at most \(s\). There exists \(R=R(s,p,a,t)\) with the following property. Require, in the source coordinate basis,
+Fix \(s\ge2\), a target arity \(p\ge1\), and counts \(a,t\ge0\). There is a threshold \(R=R(s,p,a,t)\) valid in every source arity for all classical lower readings \(F_1,\ldots,F_a\) of degree \(<s\) and normalized readings \(V_1,\ldots,V_t\) of degree at most \(s\). Suppose that in the source coordinate basis
 \[
        \epr\!\left(\sum_h\lambda_h d_sV_h\right)\ge R
        \qquad\text{for every }\lambda\in\F^t\setminus\{0\}.
@@ -194,7 +193,7 @@ A cubic reading explains why complement data enter the proof. Let \(u_i,v_i,p_i,
 \]
 Then \(\Delta_o C=U=Q+s\). A common block-symmetric minor of \(Q,C\) would make the projection \(s^\pi\) symmetric on blocks of size at least two. Yet \(Q\) alone has any fixed odd parity minor for \(N\ge r-1\). Assign \(s\) to slot \(r\), make both differences in product \(i<r\) equal to \(y_i+y_r\), and kill the other products. The dependence persists at high cubic rank. The phase mean of the third polar on each fresh triple of \(V\) is \(11/32\), obtained from the determinant of a uniform binary \(3\times3\) matrix. Three differences bound the correlation of \(C\) with every quadratic by \((11/32)^{N/8}\). This example identifies the singleton that has to be retained when a quadratic and a cubic are used by one decoder.
 
-The derivative can obstruct the scalar extension itself once an initial block is fixed. With two fresh positions \(d,d'\), take \(L=s+d+d'\), \(P=Q+LC\) and fix the singleton block \(w=e_s\). On the old subspace \(\langle o,w\rangle\) one has \(P=L=Q=s\). For \(x\) disjoint from \(w\), matching the complementary lower readings on all old translates is possible with \(d(x)+d'(x)=U(x)=1\). Scalar parity at a translate with \(L=0\) forces \(U(x)=1\). At a translate with \(L=1\), the shift by \(o+w\) preserves the prescribed parity, \(Q\) and \(L\), but changes \(C\) by \(U(x)\). It forces \(U(x)=0\). The whole-table lift is free to choose the initial block again.
+The same example shows what can go wrong if the first block is fixed. With fresh positions \(d,d'\), set \(L=s+d+d'\), \(P=Q+LC\), and fix the singleton block \(w=e_s\). On \(U_0=\langle o,w\rangle\) we have \(P=L=Q=s\). A new block \(x\), disjoint from \(w\), should flip the prescribed parity on every translate \(u+x\), \(u\in U_0\). The two lower readings can both be flipped by taking \(d(x)+d'(x)=U(x)=1\). For every \(x\), both values of \(L(u+x)\) occur as \(u\) varies, since \(L(w)=1\). Where \(L(u+x)=0\), the equation \(P(u+x)=s(u)+1\) reads \(s(u)+U(x)=s(u)+1\). Where \(L(u+x)=1\), shifting \(u\) by \(o+w\) fixes \(s,Q,L\) and the prescribed output, but changes \(C\) by \(U(x)\). The first requirement gives \(U(x)=1\), the second \(U(x)=0\). The whole-table lift can choose the first block again.
 
 \subsection{Closed presentations and a short odd covector}
 
@@ -271,14 +270,14 @@ The old two decoder expressions agree at all inputs, so they agree as functions 
 We need a rank test which can be retained by fixing finitely many vectors. For degree two the test in Lemma~\ref{lem:odd} has a witness on at most \(2R_2\) basis vectors of \(W^\perp\), using a nonsingular minor. Write \(F_3,G_3\) for the size and threshold functions in Karam's Theorem~1.4 for slice rank. For \emph{each} \(0\ne\mu\in\F^t\) require a subspace of \(W^\perp\) of dimension at most \(H_3=3F_3(R_3)\) on whose cube \(\sum_h\mu_h d_3C_h\) has rank at least \(R_3\). Three bounded index sets from any basis lie in their joint span. Failure implies restricted rank \(<G_3(R_3)\). In particular a witness certifies the rank used in Lemma~\ref{lem:odd}, while a failed test gives a possibly larger bound for elimination.
 
 \begin{lemma}\label{lem:minimum}
-Fix slot counts and caps, and use the preceding tests. Among regular presentations of minimum linear dimension the number of different spaces \(W\) is bounded independently of the arity.
+Fix the slot counts and caps, an odd \(r\ge3\), and the preceding rank tests with the thresholds of Lemma~\ref{lem:odd}. For an operation \(P\) with no symmetric \(r\)-ary minor, the number of spaces \(W\) arising from regular presentations of minimum linear dimension is bounded independently of \(P\) and its arity.
 \end{lemma}
 \begin{proof}
 Use Lemma~\ref{lem:transport} to fix \(V\) before choosing a minimum \(W\). Collect one witness per nonzero coefficient vector in the joint span \(U\subseteq W^\perp\). Then
 \[
         \dim U\le (2^j-1)\,2R_2+(2^t-1)H_3.
 \]
-Any \(A\) fixing \(U\) pointwise has \(U\subseteq(A^*W)^\perp\). The new readings agree on \(U\), so the same witnesses certify their required ranks.
+Any \(A\) fixing \(U\) pointwise has \(U\subseteq(A^*W)^\perp\). The new readings agree on \(U\), so the same witnesses certify their required ranks. This is the only property of the witnesses used below besides their bounded dimension and the short-odd-covector conclusion of Lemma~\ref{lem:odd}.
 
 Set \(I=W\cap V\). If \(I\) contains an odd \(\beta\), fix \(V\) and map every basis vector \(\ell\) of a complement of \(I\) in \(W\) to \(\ell(o)\beta\). Extend by the identity on a complement of \(V+W\) in \(X^*\). This is a linear map on covectors preserving all evaluations on \(U\) and at \(o\). Its dual \(A\) fixes \(U,o\), and the transported regular space is \(I\). Minimality gives \(W=I\).
 
@@ -304,7 +303,7 @@ For example, let \(P=a e_3(t)=aLQ\) with \(L=e_1(t)\), \(Q=e_2(t)\), and \(n=\#t
 \Needspace{7\baselineskip}
 \section{The quartic of bounded essential rank}\label{sec:quartic}
 
-Let \(e_j(x)=\sum_{|S|=j}\prod_{i\in S}x_i\). At a word of weight \(w\) its value is \(\binom wj\bmod2\). In particular \(e_{2^i}\) reads bit \(i\) of \(w\), counting from zero. Green and Tao \cite[Theorem~1.4]{gt} showed that \(e_4\) has vanishing correlation with every classical cubic as its arity tends to infinity. Nevertheless \(d_4e_4\) has essential rank one because every entry on four distinct indices is one. Even the ordinary rank is at most three, as we shall see. This is the first order at which the low-essential-rank case in the preceding proof requires a new kind of reading.
+Let \(e_j(x)=\sum_{|S|=j}\prod_{i\in S}x_i\). At a word of weight \(w\) its value is \(\binom wj\bmod2\). In particular \(e_{2^i}\) reads bit \(i\) of \(w\), counting from zero. Green and Tao \cite[Theorem~1.4]{gt} proved that the maximum correlation of \(e_4\) with a classical cubic tends to zero with the arity. Lovett, Meshulam and Samorodnitsky independently obtained exponential decay \cite[Theorem~1.3]{lms}. Nevertheless \(d_4e_4\) has essential rank one because every entry on four distinct indices is one. Even the ordinary rank is at most three, as we shall see. This is the first order at which the low-essential-rank case in the preceding proof requires a new kind of reading.
 
 \begin{theorem}[Quartic structure]\label{th:quartic}
 For any family of Boolean quartics \(H\), the following bounds are equivalent, with each bound depending only on the others.
@@ -319,7 +318,7 @@ For any family of Boolean quartics \(H\), the following bounds are equivalent, w
 Here \(C\) has degree at most three, \(A\) is binary linear with arbitrary output dimension, and the factors in each product have positive degrees with sum at most four.
 \end{theorem}
 
-Tao and Ziegler \cite[Lemma~6.4 and Theorem~6.6]{tz} integrate symmetric multilinear expressions using divided powers on a bounded-codimension subspace. Here a completion of the given tensor controls its values only on disjoint supports. The main task is to recover genuine alternating bilinear forms from the two-by-two partition terms, then identify what is left on the original coordinates.
+Tao and Ziegler \cite[Lemma~6.4 and Theorem~6.6]{tz} integrate symmetric multilinear expressions using divided powers on a bounded-codimension subspace. Here a completion of the given tensor controls its values only on disjoint supports. Fixing two disjoint arguments \(u,v\) gives a globally alternating bilinear form \(T(u,v,-,-)\). To extract a chosen two-by-two partition term this way, one must also control the cross-pair readings from the other two matchings. This accounts for the six pair readings in the proof.
 
 \begin{proof}
 Put \(T=d_4H\) and let \(R\) bound the rank of an off-diagonal completion. On four vectors of pairwise disjoint support this completion agrees with \(T\) by multilinearity.
@@ -358,7 +357,7 @@ For an alternating bilinear form \(D'\) write \(\Pf(D')\) for its three matching
 \]
 The identity \(d_4e_4=\Pf(d_2 e_2)\) follows on basis quadruples, with value one on distinct indices and zero otherwise. This includes the colorwise \(e_4\)'s. Combine all divided squares using the last two identities, at the expense of boundedly many quadratic products. Every alternating form is a pullback of \(d_2e_2\) on an even-dimensional cube. This follows by dividing by its radical and using the classification of symplectic forms and nonsingularity of the off-diagonal-ones matrix in even dimension. Thus the one remaining divided square integrates to \(e_4(Ax)\). Equality of fourth polars leaves a cubic difference. This proves \eqref{eq:quartic}.
 
-Conversely \(d_4e_4(Ax)\) costs at most three partition terms. For degrees \(i,4-i\) a product costs at most \(\binom4i\) by allocating directions. Smaller degree sums cost zero. Ordinary partition rank bounds essential rank by using the tensor itself as completion.
+Conversely \(d_4e_4(Ax)\) costs at most three partition terms. For degrees \(i,4-i\) a product costs at most \(\binom4i\) by allocating directions. Smaller degree sums cost zero. Thus \eqref{eq:quartic} gives \(\pr(d_4H)\le3+6b\). Ordinary partition rank bounds essential rank by using the tensor itself as completion.
 \end{proof}
 
 \subsection{Integer carries}
@@ -504,11 +503,11 @@ Let \(H=\langle a_i:1\le i\le n\rangle\subseteq G\), \(K\) its subgroup generate
 
 For a classical slot \(V\), once the lower tables are symmetric the raw difference \(g(y)\) between its present table and its complement is symmetric and complement-invariant. The table \(p(y)g(y)\) has that difference and the correct value at zero. Its binary degree is at most the declared degree of \(V\), since the ordinary substitution and \(u=p(y)\) are binary linear. Thus Lemma~\ref{lem:mixedlift} can impose symmetry on all slots of that level while keeping the lower tables. At degree two this applies directly to binary quadratics when there are no mod-four quadratic slots.
 
-At arity three we can symmetrize both kinds of quadratic together. Let \(\rho\) be a cyclic rotation of the three slots and \(V\) a current quadratic table in its native ring. Prescribe
+At arity three a single rotation acts transitively on each weight layer. Its order is invertible in both coefficient rings, so we can average binary and mod-four quadratics over the same three permutations. Let \(\rho\) be a cyclic rotation of the three slots and \(V\) a current quadratic table in its native ring. Prescribe
 \begin{equation}\label{eq:average}
        V_{\rm sym}=3^{-1}\big(V+V\circ\rho+V\circ\rho^2\big).
 \end{equation}
-Every weight layer in the ternary cube is a single cyclic orbit. The raw complement difference in \eqref{eq:compR} is symmetric already. Thus the change vanishes at zero and is complement-invariant. After substituting the anchor, \(V\) can have an integer cubic term modulo four. Its coefficient on \(y_1y_2y_3\) is fixed by every permutation, so it cancels in \(V_{\rm sym}-V\). The change has native degree at most two. Lemma~\ref{lem:mixedlift}, followed by the cubic and quartic lifts, gives symmetric tables for the entire decoder. Independence of its scalar output from \(u\) makes the ordinary assignment alone a genuine symmetric minor of \(f\).
+The raw complement difference in \eqref{eq:compR} is symmetric already. Thus the change vanishes at zero and is complement-invariant. After substituting the anchor, \(V\) can have an integer cubic term modulo four. Its coefficient on \(y_1y_2y_3\) is fixed by every permutation, so it cancels in \(V_{\rm sym}-V\). The change has native degree at most two. Lemma~\ref{lem:mixedlift}, followed by the cubic and quartic lifts, gives symmetric tables for the entire decoder. Independence of its scalar output from \(u\) makes the ordinary assignment alone a genuine symmetric minor of \(f\).
 
 \begin{proof}[Proof of Theorem~\ref{th:mixed}]
 Normalize the family as in \secname{sec:minor}. In case~(2) use the exact degree reduction \cite[Theorem~5.1]{cubic} to start with boundedly many classical quartic-or-lower readings. In case~(1) start with the given group and cubic-or-lower slots. In both cases add the spare anchor and complement data. Case~(1) has a uniform scalar degree bound as required in Lemma~\ref{lem:avoid}. The \(j\)-th bit of a cyclic linear sum has degree \(\le2^j\), and the decoder reads boundedly many bits.
@@ -588,11 +587,11 @@ In fact \((1,0,1,1)\) is a minimum classical profile, in the order quartics, cub
 
 \subsection{A high-rank perturbation}
 
-For comparison, adding a single sufficiently regular cubic \(C(x)\) to \(P_N\) restores symmetry at any fixed odd arity \(r\), for sufficiently large \(N\). Normalize \(C\) and put \(D=\partial C\), so \(D(o)=0,\ B_D(o,-)=0\). By Ramsey choose \(8(r-1)\) ordinary positions with common singleton reading \(a\) and common pair polar \(b\) of \(D\). Give \(e\) such positions to each of the first \(r-1\) buckets, and the remainder and \(z\) to the last. Choose \(e\le8\) odd with \(re\equiv N\bmod4\). All pair polars of \(D^\pi\) equal \(b\), also with the last bucket by \(B_D(o,-)=0\) and oddness of \(r\). The first singleton readings are \(w=ea+\binom e2b\), the last \(\binom{r-1}2 b\). Hence \(D^\pi\) is symmetric up to \(\eta y_r\), \(\eta=w+\binom{r-1}2b\). Replacing \(e\) by the other choice modulo eight leaves \(\eta\) fixed and toggles \((N-re)/4\bmod2\). Choose the two bits equal. The scalar table becomes
+For comparison, adding a single sufficiently regular cubic \(C(x)\) to \(P_N\) restores symmetry at any fixed odd arity \(r\), for sufficiently large \(N\). The unary case is immediate. Take \(r\ge3\), normalize \(C\) and put \(D=\partial C\), so \(D(o)=0,\ B_D(o,-)=0\). By Ramsey choose \(8(r-1)\) ordinary positions with common singleton reading \(a\) and common pair polar \(b\) of \(D\). Give \(e\) such positions to each of the first \(r-1\) buckets, and the remainder and \(z\) to the last. Choose \(e\le8\) odd with \(re\equiv N\bmod4\). All pair polars of \(D^\pi\) equal \(b\), also with the last bucket by \(B_D(o,-)=0\) and oddness of \(r\). The first singleton readings are \(w=ea+\binom e2b\), the last \(\binom{r-1}2 b\). Hence \(D^\pi\) is symmetric up to \(\eta y_r\), \(\eta=w+\binom{r-1}2b\). Replacing \(e\) by the other choice modulo eight leaves \(\eta\) fixed and toggles \((N-re)/4\bmod2\). Choose the two bits equal. The scalar table becomes
 \[
   \phi(e|y|)+V(y),\qquad V=y_r+\eta p(y)y_r+C^\pi(y).
 \]
-The raw complement difference of \(V\) is symmetric, since \(\Delta_{\one}(p y_r)=p+y_r+1\). The change \(V+p\Delta_{\one}V\) is normalized and complement-invariant. The cubic lift implements it with the ordinary weights preserved and the gate fixed (reserve the gate outside all switches). Thus the whole table becomes symmetric. Lemma~\ref{lem:21} allows a sufficiently high ordinary cubic slice rank as the hypothesis.
+The raw complement difference of \(V\) is symmetric, since \(\Delta_{\one}(p y_r)=p+y_r+1\). The change \(V+p\Delta_{\one}V\) is normalized and complement-invariant. Apply Lemma~\ref{lem:mixedlift} at level three with \(G=\Z/8\times\F\). Give each ordinary coordinate weight \((1,0)\), give \(z\) weight \((0,1)\), and give the spare anchor weight zero. Fixing the group table keeps both \(|x|\bmod8\) and \(z=y_r\) at every target input. The cubic lift can therefore add the prescribed change to \(C^\pi\) while preserving the clock. The resulting scalar table is symmetric. By Lemma~\ref{lem:21}, a sufficiently high ordinary cubic slice rank meets the essential-rank hypothesis.
 
 \Needspace{10\baselineskip}
 \begin{proposition}\label{prop:twenty}
@@ -603,7 +602,7 @@ On disjoint populations let \(R_m=\sum_{i=1}^m u_i v_i\bmod4\), and let \(C_m,F_
 with fresh gates \(a,b\) and \(N\equiv7\bmod8\). These pinned quintics miss width 20 and have readings of unbounded essential ranks at all three nonlinear levels. Their common minor closure defeats injective one-arrow choice and lies in a uniform \(\Dcal_{j+1}\) at width 20.
 \end{proposition}
 \begin{proof}
-The relevant binary tensors in orders \(s=2,3,4\) restrict on disjoint endpoint populations to diagonal tensors of length \(m\). Their phase means are \((1-2^{1-s})^m\), by averaging the last direction. Their analytic ranks tend to infinity, hence so do the partition ranks on these disjoint rectangles (analytic rank is bounded by partition rank, see \cite{mili}). Every off-diagonal completion agrees on the same rectangles. Pinning and degree follow from the disjoint scalar \(P_N\) and the degree bounds on the bracket.
+The relevant binary tensors in orders \(s=2,3,4\) restrict on disjoint endpoint populations to diagonal tensors of length \(m\). Their phase means are \((1-2^{1-s})^m\), by averaging the last direction. Their analytic ranks tend to infinity, hence so do the partition ranks on these disjoint rectangles by Lovett's inequality \(\ar(T)\le\pr(T)\) \cite[Theorem~1.7(i)]{lovett}. Every off-diagonal completion agrees on the same rectangles. Pinning and degree follow from the disjoint scalar \(P_N\) and the degree bounds on the bracket.
 
 From a putative \((20,21)\)-symmetric minor, send four first-block and three second-block positions to each of five new slots. Send one remaining second-block position to each of six further slots. We can place both old gate images at the same new slot among the five, including when they lie in the same old block. If the new block weights are \(i,j\), the old weights are \(4i,3i+j\). The perturbation vanishes. The resulting \((5,6)\)-symmetric minor of \(P_N\) contradicts Proposition~\ref{prop:p}. This proves absence at width 20 without asserting it is the first missing width.
 
@@ -675,10 +674,12 @@ For a cyclic slot the raw additive difference \(D_oF=\tau_oF-F\) satisfies \(\ta
 \paragraph{Open questions.}
 For degree five with both widths two and three present and a larger width missing, the outstanding problem is to control a scalar decoder in the presence of an anchored mod-four quadratic. Theorem~\ref{th:wall} excludes one route through simultaneous symmetry. It leaves open the existence of bounded layered lists for the scalar. In fixed degrees \(d\ge6\), Theorem~\ref{th:lift} still treats the high-essential-rank case. A suitable classification of the complementary readings, together with minor-compatible coordinate choices, remains to be found. The unrestricted finite Boolean decision dichotomy remains open.
 
-\paragraph{Finite verification and Lean 4 formalization.}
-The accompanying Python program checks finite identities and small tables by exact arithmetic, including the 10,795 binary two-planes, 128 four-slot cubic changes, 40 five-slot candidates, nine-slot bucket obstructions, clock minors, ternary averaging, carries, anchor transpositions, and the $(20,21)$-block projection across all gate placements.
+\paragraph{Formal proofs and finite checks.}
+The \href{https://github.com/zxcipo753/boolean-pcsp-degree-four-five/tree/e66407ddc7b5515393b7c1d52c5164286e61dae9}{Lean~4 proofs and Python checks} are available at \url{https://github.com/zxcipo753/boolean-pcsp-degree-four-five}. The Python program checks, among other examples, the clock residue tables, the carry identities and the gate placements in Proposition~\ref{prop:twenty}.
 
-All numbered theorems, propositions, lemmas and corollaries are formally verified in Lean~4 (\texttt{v4.35.0} with Mathlib; 37 files, 34,546 lines) in \texttt{lean/}, with zero \texttt{sorry}, custom axioms or \texttt{native\_decide}. Every exported theorem depends only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and passes \texttt{leanchecker} (standard, paranoid, \texttt{--fresh}) and the independent Rust kernel \texttt{nanoda\_bin} (41,863 declarations). Theorems~\ref{th:quartic} and~\ref{th:wall}, Propositions~\ref{prop:quartic-arrow}, \ref{prop:q}, \ref{prop:p}, \ref{prop:twenty} and~\ref{prop:shift}, Lemmas~\ref{lem:21}, \ref{lem:transport}, \ref{lem:carry} and~\ref{lem:avoid}, the order-two cases of Theorem~\ref{th:lift} and Lemma~\ref{lem:mixedlift}, \cite[Theorem~5.1]{cubic}, order-three qualitative analytic-to-slice rank, and the subspace witness lemma are proved unconditionally in Lean; higher-order lifting and layered-choice theorems take the qualitative disjoint-subtensor analytic-rank statement of \cite[Theorems~1.4 and~1.7]{karam} and \cite[Theorem~3]{mili} in orders three and four as an explicit \texttt{Prop} hypothesis, and Corollary~\ref{cor:decision} takes the complexity transfer interfaces of \cite{bgwz,bk} as explicit hypotheses.
+In Lean, Theorem~\ref{th:lift} at order \(s\) takes the disjoint-subtensor rank implication at that same order, obtained from \cite[Theorems~1.4 and~1.7]{karam} and \cite[Theorem~3]{mili}. The development proves the order-two input internally. Theorems~\ref{th:cubic} and~\ref{th:mixed}(1) use the order-three input. Theorem~\ref{th:mixed}(2) uses orders three and four. For Lemma~\ref{lem:minimum}, the formal proof uses a bounded-dimensional pullback of large analytic rank as its cubic witness. A successful test implies the required slice rank, and failure bounds the slice rank available for elimination. The paper uses the bounded slice-rank witness described in \secname{sec:profiles} for the same two purposes.
+
+The quartic structure theorem, the anchored matching obstruction and the concrete examples in Propositions~\ref{prop:quartic-arrow} and~\ref{prop:q}--\ref{prop:twenty} are proved in Lean without those external hypotheses. For Corollary~\ref{cor:decision}, the Lean development proves the degree reduction of \cite[Theorem~5.1]{cubic} internally and applies the coordinate-list theorems. The decision characterization of \cite{bgwz} and the hardness transfer of \cite{bk} enter as hypotheses. The formal statement of Proposition~\ref{prop:shift} covers a private classical Boolean slot. The discussion following its proof gives the quartic degree-preservation argument and the cyclic extension.
 
 \Needspace{5\baselineskip}
 \paragraph{Author contributions and use of AI.}
@@ -692,6 +693,11 @@ Injective hardness condition for PCSPs.
 In \emph{39th Annual ACM/IEEE Symposium on Logic in Computer Science}, article~8, pp.~1--10, 2024.
 \href{https://doi.org/10.1145/3661814.3662072}{doi:10.1145/3661814.3662072}.
 Numbering in \href{https://arxiv.org/abs/2405.10774}{arXiv:2405.10774}.
+
+\bibitem{bm}
+D. Banakh and K. Michno.
+Boolean PCSPs through the lens of Fourier analysis.
+Preprint, 2026. \href{https://arxiv.org/abs/2604.22742}{arXiv:2604.22742}.
 
 \bibitem{barto}
 L. Barto and M. Kozik.
@@ -718,17 +724,40 @@ The power of the combined basic linear programming and affine relaxation for pro
 \emph{SIAM J. Comput.} 49(6), 1232--1248, 2020.
 \href{https://doi.org/10.1137/20M1312745}{doi:10.1137/20M1312745}.
 
+\bibitem{fkos}
+M. Ficak, M. Kozik, M. Olšák and S. Stankiewicz.
+Dichotomy for symmetric Boolean PCSPs.
+In \emph{46th International Colloquium on Automata, Languages, and Programming}, LIPIcs 132, article~57, pp.~1--12, 2019.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2019.57}{doi:10.4230/LIPIcs.ICALP.2019.57}.
+
 \bibitem{gt}
 B. Green and T. Tao.
-The distribution of polynomials over finite fields, with applications to the Gowers norms.
+\href{https://cdm.ucalgary.ca/article/view/62086}{The distribution of polynomials over finite fields, with applications to the Gowers norms}.
 \emph{Contrib. Discrete Math.} 4(2), 1--36, 2009.
-\href{https://cdm.ucalgary.ca/article/view/62086}{Journal article}.
+
+\bibitem{janzer}
+O. Janzer.
+Polynomial bound for the partition rank vs the analytic rank of tensors.
+\emph{Discrete Anal.} 2020:7, 18~pp., 2020.
+\href{https://doi.org/10.19086/da.12935}{doi:10.19086/da.12935}.
 
 \bibitem{karam}
 T. Karam. High-rank subtensors of high-rank tensors.
 \emph{Adv. Combin.} 2026:10, 70 pp., 2026.
 \href{https://doi.org/10.19086/aic/2026.10}{doi:10.19086/aic/2026.10}.
 \href{https://arxiv.org/abs/2207.08030v3}{arXiv:2207.08030v3}.
+
+\bibitem{lovett}
+S. Lovett.
+The analytic rank of tensors and its applications.
+\emph{Discrete Anal.} 2019:7, 10~pp., 2019.
+\href{https://doi.org/10.19086/da.8654}{doi:10.19086/da.8654}.
+
+\bibitem{lms}
+S. Lovett, R. Meshulam and A. Samorodnitsky.
+Inverse conjecture for the Gowers norm is false.
+\emph{Theory Comput.} 7(9), 131--145, 2011.
+\href{https://doi.org/10.4086/toc.2011.v007a009}{doi:10.4086/toc.2011.v007a009}.
 
 \bibitem{mili}
 L. Milićević. Polynomial bound for partition rank in terms of analytic rank.
@@ -739,12 +768,11 @@ Theorem numbering follows the \href{https://arxiv.org/abs/1902.09830v2}{preprint
 \bibitem{cubic}
 Q. Peng and P. Wu. Basic SDP and the cubic dichotomy for Boolean promise CSPs.
 Preprint, 2026.
-\href{https://github.com/zxcipo753/boolean-pcsp-sdp-cubic/releases/tag/v1.0.0}{Version 1.0.0}.
+\url{https://github.com/zxcipo753/boolean-pcsp-sdp-cubic}.
 
 \bibitem{census}
 Q. Peng and P. Wu. Quaternary Boolean promise constraints and outer-layer extensions of NAE.
 Preprint, 2026.
-\href{https://github.com/zxcipo753/quaternary-boolean-pcsp-dichotomy/releases/tag/v1.0.1}{Version 1.0.1}.
 \href{https://doi.org/10.5281/zenodo.24966614}{doi:10.5281/zenodo.24966614}.
 
 \bibitem{tz}

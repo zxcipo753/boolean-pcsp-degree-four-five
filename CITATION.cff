@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the manuscript under preferred-citation."
 type: software
 title: "Boolean promise CSPs in degrees four and five: tensor lifting and layered hardness"
-version: "2.0.0"
-date-released: "2026-12-10"
+version: "2.0.1"
+date-released: "2026-12-11"
 repository-code: "https://github.com/zxcipo753/boolean-pcsp-degree-four-five"
 authors:
   - family-names: Peng
@@ -36,7 +36,8 @@ preferred-citation:
     - family-names: Wu
       given-names: Peiwei
       orcid: "https://orcid.org/0009-0008-3096-1669"
+  doi: "10.5281/zenodo.25052021"
   year: 2026
-  date-released: "2026-12-10"
-  version: "2.0.0"
+  date-released: "2026-12-11"
+  version: "2.0.1"
   license: CC-BY-4.0
